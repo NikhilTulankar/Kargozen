@@ -1,0 +1,332 @@
+{
+ "actions": [],
+ "creation": "2026-12-24 19:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "decision_section",
+  "default_priority",
+  "max_loads",
+  "repeat_limit_km",
+  "suggestion_count",
+  "column_break_1",
+  "payload_limit",
+  "packing_efficiency",
+  "weights_section",
+  "weight_cost",
+  "weight_carbon",
+  "column_break_2",
+  "weight_utilisation",
+  "weight_time",
+  "weight_reliability",
+  "trip_section",
+  "fuel_reserve",
+  "handling_hours",
+  "max_driving_hours",
+  "column_break_3",
+  "rolling_extra",
+  "hilly_extra",
+  "mixed_extra",
+  "city_extra",
+  "eway_section",
+  "ewaybill_check",
+  "learning_section",
+  "learning_enabled",
+  "column_break_4",
+  "learning_strength",
+  "billing_section",
+  "freight_item",
+  "column_break_5",
+  "target_margin",
+  "advisor_section",
+  "advisor_enabled",
+  "advisor_url",
+  "column_break_6",
+  "advisor_model",
+  "advisor_api_key"
+ ],
+ "fields": [
+  {
+   "fieldname": "decision_section",
+   "fieldtype": "Section Break",
+   "label": "Truck Decision"
+  },
+  {
+   "default": "Balanced",
+   "fieldname": "default_priority",
+   "fieldtype": "Select",
+   "label": "Default Priority",
+   "options": "Balanced\nLowest Cost\nLowest Carbon\nFastest"
+  },
+  {
+   "default": "5",
+   "description": "A truck needing more round trips than this is not suggested",
+   "fieldname": "max_loads",
+   "fieldtype": "Int",
+   "label": "Most Loads per Truck",
+   "non_negative": 1
+  },
+  {
+   "default": "100",
+   "description": "On longer routes, trucks that need several round trips are left out when another truck can take everything at once",
+   "fieldname": "repeat_limit_km",
+   "fieldtype": "Float",
+   "label": "Repeat Trips Only Up To (km)",
+   "non_negative": 1
+  },
+  {
+   "default": "5",
+   "fieldname": "suggestion_count",
+   "fieldtype": "Int",
+   "label": "Suggestions to Show",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "100",
+   "description": "Lower this to keep a safety margin under the rated payload",
+   "fieldname": "payload_limit",
+   "fieldtype": "Percent",
+   "label": "Usable Payload"
+  },
+  {
+   "default": "85",
+   "description": "Used when package measurements are missing",
+   "fieldname": "packing_efficiency",
+   "fieldtype": "Percent",
+   "label": "Usable Volume"
+  },
+  {
+   "description": "How much each point counts when an order is set to Balanced. The other priorities have fixed weights.",
+   "fieldname": "weights_section",
+   "fieldtype": "Section Break",
+   "label": "Balanced Priority Weights"
+  },
+  {
+   "default": "35",
+   "fieldname": "weight_cost",
+   "fieldtype": "Int",
+   "label": "Cost",
+   "non_negative": 1
+  },
+  {
+   "default": "25",
+   "fieldname": "weight_carbon",
+   "fieldtype": "Int",
+   "label": "Carbon",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "20",
+   "fieldname": "weight_utilisation",
+   "fieldtype": "Int",
+   "label": "Using the Truck Fully",
+   "non_negative": 1
+  },
+  {
+   "default": "10",
+   "fieldname": "weight_time",
+   "fieldtype": "Int",
+   "label": "Time",
+   "non_negative": 1
+  },
+  {
+   "default": "10",
+   "fieldname": "weight_reliability",
+   "fieldtype": "Int",
+   "label": "On-time Record",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "trip_section",
+   "fieldtype": "Section Break",
+   "label": "Trip Assumptions"
+  },
+  {
+   "default": "10",
+   "fieldname": "fuel_reserve",
+   "fieldtype": "Percent",
+   "label": "Fuel Reserve"
+  },
+  {
+   "default": "2",
+   "fieldname": "handling_hours",
+   "fieldtype": "Float",
+   "label": "Loading and Unloading Hours per Load",
+   "non_negative": 1
+  },
+  {
+   "default": "10",
+   "fieldname": "max_driving_hours",
+   "fieldtype": "Float",
+   "label": "Driving Hours per Day",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "8",
+   "fieldname": "rolling_extra",
+   "fieldtype": "Percent",
+   "label": "Extra Fuel: Rolling Terrain"
+  },
+  {
+   "default": "20",
+   "fieldname": "hilly_extra",
+   "fieldtype": "Percent",
+   "label": "Extra Fuel: Hilly Terrain"
+  },
+  {
+   "default": "10",
+   "fieldname": "mixed_extra",
+   "fieldtype": "Percent",
+   "label": "Extra Fuel: Mixed Roads"
+  },
+  {
+   "default": "25",
+   "fieldname": "city_extra",
+   "fieldtype": "Percent",
+   "label": "Extra Fuel: City Roads"
+  },
+  {
+   "fieldname": "eway_section",
+   "fieldtype": "Section Break",
+   "label": "E-way Bill"
+  },
+  {
+   "default": "Warn",
+   "description": "Applies to orders linked to a Delivery Note at or above the GST Settings threshold, when India Compliance is installed",
+   "fieldname": "ewaybill_check",
+   "fieldtype": "Select",
+   "label": "When a Trip Starts without an E-way Bill",
+   "options": "Warn\nStop\nIgnore"
+  },
+  {
+   "fieldname": "learning_section",
+   "fieldtype": "Section Break",
+   "label": "Learning from Deliveries"
+  },
+  {
+   "default": "1",
+   "fieldname": "learning_enabled",
+   "fieldtype": "Check",
+   "label": "Correct Fuel Estimates from Actual Fuel"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "5",
+   "description": "Higher values change estimates more slowly",
+   "fieldname": "learning_strength",
+   "fieldtype": "Int",
+   "label": "Trips Before Trusting the Record",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "billing_section",
+   "fieldtype": "Section Break",
+   "label": "Billing"
+  },
+  {
+   "description": "Used on the Sales Invoice for the freight charge",
+   "fieldname": "freight_item",
+   "fieldtype": "Link",
+   "label": "Freight Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "20",
+   "fieldname": "target_margin",
+   "fieldtype": "Percent",
+   "label": "Target Margin on Cost"
+  },
+  {
+   "description": "A language model that reads the calculated options and writes a short recommendation in words. It never changes the numbers or the choice. Load, route and truck figures are sent to the service you enter here; customer names are not.",
+   "fieldname": "advisor_section",
+   "fieldtype": "Section Break",
+   "label": "AI Advisor (Optional)"
+  },
+  {
+   "fieldname": "advisor_enabled",
+   "fieldtype": "Check",
+   "label": "Enable AI Advisor"
+  },
+  {
+   "depends_on": "advisor_enabled",
+   "description": "Any OpenAI-compatible address ending in /chat/completions, including a model you host yourself",
+   "fieldname": "advisor_url",
+   "fieldtype": "Data",
+   "label": "Chat Completions URL",
+   "mandatory_depends_on": "advisor_enabled"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "advisor_enabled",
+   "fieldname": "advisor_model",
+   "fieldtype": "Data",
+   "label": "Model Name",
+   "mandatory_depends_on": "advisor_enabled"
+  },
+  {
+   "depends_on": "advisor_enabled",
+   "fieldname": "advisor_api_key",
+   "fieldtype": "Password",
+   "label": "API Key"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-24 19:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "MaalNiti",
+ "name": "MaalNiti Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Cargo Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Cargo User"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

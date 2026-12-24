@@ -1,0 +1,163 @@
+{
+ "actions": [],
+ "creation": "2026-12-24 19:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "rank_no",
+  "truck",
+  "truck_type",
+  "is_hire",
+  "score",
+  "trips",
+  "weight_utilisation",
+  "volume_utilisation",
+  "column_break_1",
+  "total_km",
+  "fuel_qty",
+  "fuel_uom",
+  "total_cost",
+  "co2e_kg",
+  "transit_hours",
+  "reason_section",
+  "reason"
+ ],
+ "fields": [
+  {
+   "columns": 1,
+   "fieldname": "rank_no",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Rank",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "truck",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Truck",
+   "options": "Cargo Truck",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "truck_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Truck Type",
+   "options": "Cargo Truck Type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "is_hire",
+   "fieldtype": "Check",
+   "label": "To Hire",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "score",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Score",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "trips",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Loads",
+   "read_only": 1
+  },
+  {
+   "fieldname": "weight_utilisation",
+   "fieldtype": "Percent",
+   "label": "Weight Used",
+   "read_only": 1
+  },
+  {
+   "fieldname": "volume_utilisation",
+   "fieldtype": "Percent",
+   "label": "Volume Used",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_km",
+   "fieldtype": "Float",
+   "label": "Total km",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "fuel_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Fuel",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fuel_uom",
+   "fieldtype": "Link",
+   "label": "Fuel Unit",
+   "options": "UOM",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "total_cost",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Cost",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "co2e_kg",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "CO2e (kg)",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "transit_hours",
+   "fieldtype": "Float",
+   "label": "Transit Hours",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reason_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "label": "Why",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-24 19:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "MaalNiti",
+ "name": "Cargo Truck Suggestion",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

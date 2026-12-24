@@ -1,6 +1,6 @@
-# Cargo Management
+# MaalNiti
 
-An ERPNext app for logistics teams. It suggests the best truck for a load, calculates fuel and CO2e, and tracks the order through to the Sales Invoice.
+*Maal* (goods) + *niti* (strategy): an ERPNext app for logistics teams. It suggests the best truck for a load, calculates fuel and CO2e, and tracks the order through to the Sales Invoice.
 
 Author: Nikhil Tulankar (tulankarnikhil9@gmail.com). Licence: MIT.
 Requires Frappe and ERPNext version 16 or later.
@@ -9,15 +9,37 @@ Requires Frappe and ERPNext version 16 or later.
 
 ```bash
 # from the bench folder
-bench get-app /path/to/cargo_management      # or the URL of your Git repository
-bench --site your.site install-app cargo_management
-bench build --app cargo_management
-bench restart                                # production only
+bench get-app https://github.com/resilient-tech/india-compliance --branch version-16   # for GST and e-way bills
+bench get-app /path/to/maalniti      # or the URL of your Git repository
+bench --site your.site install-app india_compliance
+bench --site your.site install-app maalniti
+bench build
+bench restart                        # production only
 ```
 
-Give users the **Cargo User** or **Cargo Manager** role. They also need normal ERPNext read access to Customer, Company, Driver and Item, for example through Sales User. Creating invoices needs Accounts User.
+India Compliance is optional: everything except the e-way bill works without it.
 
-To try it quickly, finish the ERPNext setup wizard, then open **Cargo Management Settings** and press **Load Demo Data**. Demo prices and truck specifications are examples.
+If you installed the earlier `cargo_management` version of this app, remove it first with `bench --site your.site uninstall-app cargo_management`. **This deletes the records you entered in it**, so export anything you want to keep.
+
+Give users the **Cargo User** or **Cargo Manager** role. They also need normal ERPNext read access to Customer, Company, Driver and Item, for example through Sales User. Delivery Notes need Stock User, and invoices need Accounts User.
+
+To try it quickly, finish the ERPNext setup wizard, then open **MaalNiti Settings** and press **Load Demo Data**. Demo prices and truck specifications are examples.
+
+## From Sales Order to e-way bill
+
+1. On **Item**, open **Cargo Package**: stock units per package, package size, load type. Enter the item's weight just above.
+2. On the submitted **Sales Order**: Create > Cargo Order. Packages, weight, places and customer are filled in and a truck is suggested. For part shipments, lower the quantity; the rest stays open for the next cargo order.
+3. Submit the **Cargo Order**, then Create > Delivery Note. It holds exactly the goods on that cargo order, with vehicle number, driver, transporter, transport mode, distance and LR number filled in.
+4. Submit the Delivery Note, then press **E-way Bill** on the Cargo Order. It lists anything missing, or lets you choose the document:
+   - **Sales Invoice** for an ordinary sale. The e-way bill is a Tax Invoice with supply type Supply.
+   - **Delivery Note** for job work, own use or other movement without an invoice. The e-way bill is a Delivery Challan.
+5. On that document: e-Waybill > Generate. With the GST API set up in India Compliance it is issued directly; otherwise you download a JSON file and upload it to the e-way bill portal.
+
+You can also start from an existing Delivery Note with Create > Cargo Order.
+
+The e-way bill number comes back to the Cargo Order and waybill. If a trip starts without one, the app warns, stops or stays silent, as chosen in MaalNiti Settings. That check compares the value with the GST Settings threshold only. State rules and exempt goods are for you to judge.
+
+Turn on **Enable e-Waybill** in GST Settings, and **e-Waybill from Delivery Note** if you use the challan route. A truck's Registration No must be its real number plate, because it is printed on the e-way bill.
 
 ## Set up your own data
 
@@ -78,5 +100,5 @@ Submit an order to book the truck, then use the **Tracking** menu: Start Trip, U
 
 ```bash
 bench --site test.site set-config allow_tests true
-bench --site test.site run-tests --app cargo_management
+bench --site test.site run-tests --app maalniti
 ```

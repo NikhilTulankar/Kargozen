@@ -1,0 +1,972 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-24 19:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "customer",
+  "customer_name",
+  "customer_reference",
+  "sales_order",
+  "delivery_note",
+  "column_break_1",
+  "company",
+  "order_date",
+  "priority",
+  "column_break_2",
+  "status",
+  "tracking_no",
+  "trip_section",
+  "route",
+  "origin",
+  "destination",
+  "column_break_3",
+  "distance_km",
+  "terrain",
+  "traffic",
+  "column_break_4",
+  "pickup_time",
+  "required_by",
+  "return_empty",
+  "load_section",
+  "load_type",
+  "column_break_5",
+  "handling_instructions",
+  "packages_section",
+  "packages",
+  "load_total_section",
+  "total_packages",
+  "column_break_6",
+  "total_weight_kg",
+  "column_break_7",
+  "total_volume_cbm",
+  "decision_tab",
+  "transport_mode",
+  "is_road",
+  "truck_selection",
+  "column_break_8",
+  "truck",
+  "truck_type",
+  "hired_vehicle_no",
+  "column_break_9",
+  "driver",
+  "driver_name",
+  "eway_section",
+  "transporter",
+  "transporter_name",
+  "is_odc",
+  "column_break_17",
+  "lr_no",
+  "lr_date",
+  "column_break_18",
+  "ewaybill",
+  "suggestion_section",
+  "suggestion_html",
+  "decision_note",
+  "suggestions",
+  "mode_options",
+  "advice_section",
+  "ai_advice",
+  "fuel_section",
+  "trips",
+  "total_km",
+  "weight_utilisation",
+  "volume_utilisation",
+  "column_break_10",
+  "fuel_type",
+  "fuel_uom",
+  "fuel_qty",
+  "fuel_to_fill",
+  "fuel_qty_spec",
+  "column_break_11",
+  "co2e_kg",
+  "co2e_ttw_kg",
+  "co2e_intensity",
+  "eta",
+  "busy_until",
+  "charges_tab",
+  "fuel_cost",
+  "running_cost",
+  "total_cost",
+  "column_break_12",
+  "suggested_freight",
+  "freight_charge",
+  "services_section",
+  "services",
+  "charge_total_section",
+  "services_total",
+  "column_break_13",
+  "total_charge",
+  "billing_status",
+  "tracking_tab",
+  "current_location",
+  "column_break_14",
+  "started_at",
+  "column_break_15",
+  "delivered_at",
+  "delivered_on_time",
+  "events_section",
+  "tracking_events",
+  "actual_section",
+  "actual_km",
+  "actual_fuel",
+  "column_break_16",
+  "actual_co2e_kg",
+  "fuel_variance",
+  "fuel_ratio",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "CARGO-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "CARGO-.YYYY.-.#####",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "customer.customer_name",
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "Customer Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "customer_reference",
+   "fieldtype": "Data",
+   "label": "Customer Reference",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sales_order",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Sales Order",
+   "no_copy": 1,
+   "options": "Sales Order"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "delivery_note",
+   "fieldtype": "Link",
+   "label": "Delivery Note",
+   "no_copy": 1,
+   "options": "Delivery Note",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "remember_last_selected_value": 1,
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "order_date",
+   "fieldtype": "Date",
+   "label": "Order Date",
+   "no_copy": 1,
+   "reqd": 1
+  },
+  {
+   "default": "Balanced",
+   "description": "What the truck and mode suggestions should favour",
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "label": "Decide For",
+   "options": "Balanced\nLowest Cost\nLowest Carbon\nFastest",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Draft\nBooked\nIn Transit\nOn Hold\nDelivered\nCancelled",
+   "read_only": 1
+  },
+  {
+   "description": "Customers can follow the order with this number",
+   "fieldname": "tracking_no",
+   "fieldtype": "Data",
+   "label": "Tracking No",
+   "no_copy": 1,
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "trip_section",
+   "fieldtype": "Section Break",
+   "label": "Trip"
+  },
+  {
+   "description": "Fills in the fields below",
+   "fieldname": "route",
+   "fieldtype": "Link",
+   "label": "Saved Route",
+   "options": "Cargo Route"
+  },
+  {
+   "fieldname": "origin",
+   "fieldtype": "Data",
+   "label": "Pickup Location",
+   "reqd": 1
+  },
+  {
+   "fieldname": "destination",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Delivery Location",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "distance_km",
+   "fieldtype": "Float",
+   "label": "Distance One Way (km)",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "default": "Plain",
+   "fieldname": "terrain",
+   "fieldtype": "Select",
+   "label": "Terrain",
+   "options": "Plain\nRolling\nHilly",
+   "reqd": 1
+  },
+  {
+   "default": "Highway",
+   "fieldname": "traffic",
+   "fieldtype": "Select",
+   "label": "Road Type",
+   "options": "Highway\nMixed\nCity",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Now",
+   "fieldname": "pickup_time",
+   "fieldtype": "Datetime",
+   "label": "Pickup Time",
+   "no_copy": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "required_by",
+   "fieldtype": "Datetime",
+   "label": "Deliver Before",
+   "no_copy": 1
+  },
+  {
+   "default": "1",
+   "description": "Counts the empty drive home in fuel, cost and CO2e",
+   "fieldname": "return_empty",
+   "fieldtype": "Check",
+   "label": "Truck Returns Empty"
+  },
+  {
+   "fieldname": "load_section",
+   "fieldtype": "Section Break",
+   "label": "Load"
+  },
+  {
+   "fieldname": "load_type",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Load Type",
+   "options": "Cargo Load Type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "load_type.handling_instructions",
+   "fetch_if_empty": 1,
+   "fieldname": "handling_instructions",
+   "fieldtype": "Small Text",
+   "label": "Handling Instructions"
+  },
+  {
+   "fieldname": "packages_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "packages",
+   "fieldtype": "Table",
+   "label": "Packages",
+   "options": "Cargo Order Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "load_total_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "total_packages",
+   "fieldtype": "Int",
+   "label": "Total Packages",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_weight_kg",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Total Weight (kg)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_volume_cbm",
+   "fieldtype": "Float",
+   "label": "Total Volume (m\u00b3)",
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decision_tab",
+   "fieldtype": "Tab Break",
+   "label": "Truck and Mode"
+  },
+  {
+   "default": "Road",
+   "fieldname": "transport_mode",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Transport Mode",
+   "options": "Cargo Transport Mode",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "fetch_from": "transport_mode.is_road",
+   "fieldname": "is_road",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Is Road",
+   "read_only": 1
+  },
+  {
+   "default": "Automatic",
+   "depends_on": "eval:doc.is_road",
+   "description": "Automatic takes the best suggestion every time the draft is saved",
+   "fieldname": "truck_selection",
+   "fieldtype": "Select",
+   "label": "Truck Choice",
+   "options": "Automatic\nManual"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.is_road",
+   "fieldname": "truck",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Truck",
+   "no_copy": 1,
+   "options": "Cargo Truck"
+  },
+  {
+   "depends_on": "eval:doc.is_road",
+   "fieldname": "truck_type",
+   "fieldtype": "Link",
+   "label": "Truck Type",
+   "no_copy": 1,
+   "options": "Cargo Truck Type"
+  },
+  {
+   "allow_on_submit": 1,
+   "depends_on": "eval:doc.is_road && !doc.truck && doc.truck_type",
+   "fieldname": "hired_vehicle_no",
+   "fieldtype": "Data",
+   "label": "Hired Vehicle No",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "depends_on": "eval:doc.is_road",
+   "fieldname": "driver",
+   "fieldtype": "Link",
+   "label": "Driver",
+   "no_copy": 1,
+   "options": "Driver"
+  },
+  {
+   "allow_on_submit": 1,
+   "depends_on": "eval:doc.is_road",
+   "fetch_from": "driver.full_name",
+   "fieldname": "driver_name",
+   "fieldtype": "Data",
+   "label": "Driver Name",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "description": "Copied to the Delivery Note and Sales Invoice together with the vehicle number, driver, mode and distance",
+   "fieldname": "eway_section",
+   "fieldtype": "Section Break",
+   "label": "Transport Details for the E-way Bill"
+  },
+  {
+   "allow_on_submit": 1,
+   "description": "Leave empty when you use your own truck",
+   "fieldname": "transporter",
+   "fieldtype": "Link",
+   "label": "Transporter",
+   "no_copy": 1,
+   "options": "Supplier"
+  },
+  {
+   "allow_on_submit": 1,
+   "fetch_from": "transporter.supplier_name",
+   "fieldname": "transporter_name",
+   "fieldtype": "Data",
+   "label": "Transporter Name",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "is_odc",
+   "fieldtype": "Check",
+   "label": "Over Dimensional Cargo",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_break_17",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "lr_no",
+   "fieldtype": "Data",
+   "label": "Transport Receipt No (LR, RR or Airway Bill)",
+   "no_copy": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "lr_date",
+   "fieldtype": "Date",
+   "label": "Transport Receipt Date",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_break_18",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "ewaybill",
+   "fieldtype": "Data",
+   "label": "E-way Bill No",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "suggestion_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "suggestion_html",
+   "fieldtype": "HTML",
+   "label": "Suggestions"
+  },
+  {
+   "fieldname": "decision_note",
+   "fieldtype": "Small Text",
+   "hidden": 1,
+   "label": "Decision Note",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "suggestions",
+   "fieldtype": "Table",
+   "hidden": 1,
+   "label": "Truck Suggestions",
+   "no_copy": 1,
+   "options": "Cargo Truck Suggestion",
+   "read_only": 1
+  },
+  {
+   "fieldname": "mode_options",
+   "fieldtype": "Table",
+   "hidden": 1,
+   "label": "Mode Comparison",
+   "no_copy": 1,
+   "options": "Cargo Mode Comparison",
+   "read_only": 1
+  },
+  {
+   "collapsible": 0,
+   "depends_on": "eval:doc.ai_advice",
+   "fieldname": "advice_section",
+   "fieldtype": "Section Break",
+   "label": "AI Advisor"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "ai_advice",
+   "fieldtype": "Long Text",
+   "label": "Advice",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "fuel_section",
+   "fieldtype": "Section Break",
+   "label": "Fuel and Carbon Estimate"
+  },
+  {
+   "fieldname": "trips",
+   "fieldtype": "Int",
+   "label": "Loads",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_km",
+   "fieldtype": "Float",
+   "label": "Total Distance (km)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "weight_utilisation",
+   "fieldtype": "Percent",
+   "label": "Weight Used",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "volume_utilisation",
+   "fieldtype": "Percent",
+   "label": "Volume Used",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fuel_type",
+   "fieldtype": "Link",
+   "label": "Fuel Type",
+   "no_copy": 1,
+   "options": "Cargo Fuel Type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fuel_uom",
+   "fieldtype": "Link",
+   "label": "Fuel Unit",
+   "no_copy": 1,
+   "options": "UOM",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fuel_qty",
+   "fieldtype": "Float",
+   "label": "Fuel Needed",
+   "no_copy": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fuel_to_fill",
+   "fieldtype": "Float",
+   "label": "Fuel to Fill (with Reserve)",
+   "no_copy": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fuel_qty_spec",
+   "fieldtype": "Float",
+   "hidden": 1,
+   "label": "Fuel by Specification",
+   "no_copy": 1,
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "co2e_kg",
+   "fieldtype": "Float",
+   "label": "CO2e Well to Wheel (kg)",
+   "no_copy": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "co2e_ttw_kg",
+   "fieldtype": "Float",
+   "label": "Of Which Exhaust (kg)",
+   "no_copy": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "co2e_intensity",
+   "fieldtype": "Float",
+   "label": "g CO2e per Tonne-km",
+   "no_copy": 1,
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "eta",
+   "fieldtype": "Datetime",
+   "label": "Expected Delivery",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "busy_until",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Truck Busy Until",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "charges_tab",
+   "fieldtype": "Tab Break",
+   "label": "Charges"
+  },
+  {
+   "fieldname": "fuel_cost",
+   "fieldtype": "Currency",
+   "label": "Fuel Cost",
+   "no_copy": 1,
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "running_cost",
+   "fieldtype": "Currency",
+   "label": "Running Cost",
+   "no_copy": 1,
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_cost",
+   "fieldtype": "Currency",
+   "label": "Estimated Cost",
+   "no_copy": 1,
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Estimated cost plus the target margin from settings",
+   "fieldname": "suggested_freight",
+   "fieldtype": "Currency",
+   "label": "Suggested Freight",
+   "no_copy": 1,
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "freight_charge",
+   "fieldtype": "Currency",
+   "label": "Freight Charge",
+   "non_negative": 1,
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "services_section",
+   "fieldtype": "Section Break",
+   "label": "Services"
+  },
+  {
+   "fieldname": "services",
+   "fieldtype": "Table",
+   "label": "Services",
+   "options": "Cargo Order Service"
+  },
+  {
+   "fieldname": "charge_total_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "services_total",
+   "fieldtype": "Currency",
+   "label": "Services Total",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_13",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "total_charge",
+   "fieldtype": "Currency",
+   "label": "Total Charge",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "Not Billed",
+   "fieldname": "billing_status",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Billing",
+   "no_copy": 1,
+   "options": "Not Billed\nBilled",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tracking_tab",
+   "fieldtype": "Tab Break",
+   "label": "Tracking"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "current_location",
+   "fieldtype": "Data",
+   "label": "Last Known Location",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_14",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "started_at",
+   "fieldtype": "Datetime",
+   "label": "Started At",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_15",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "delivered_at",
+   "fieldtype": "Datetime",
+   "label": "Delivered At",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "depends_on": "eval:doc.status=='Delivered' && doc.required_by",
+   "fieldname": "delivered_on_time",
+   "fieldtype": "Check",
+   "label": "Delivered on Time",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "events_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "tracking_events",
+   "fieldtype": "Table",
+   "label": "Tracking Events",
+   "no_copy": 1,
+   "options": "Cargo Tracking Event",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.status=='Delivered'",
+   "description": "Entered at delivery. The app compares them with the estimate and corrects its next estimates for this truck.",
+   "fieldname": "actual_section",
+   "fieldtype": "Section Break",
+   "label": "Actual Trip Figures"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "actual_km",
+   "fieldtype": "Float",
+   "label": "Actual Distance (km)",
+   "no_copy": 1,
+   "non_negative": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "actual_fuel",
+   "fieldtype": "Float",
+   "label": "Actual Fuel",
+   "no_copy": 1,
+   "non_negative": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_16",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "actual_co2e_kg",
+   "fieldtype": "Float",
+   "label": "Actual CO2e (kg)",
+   "no_copy": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "fuel_variance",
+   "fieldtype": "Percent",
+   "label": "Fuel Against Estimate",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "fuel_ratio",
+   "fieldtype": "Float",
+   "hidden": 1,
+   "label": "Fuel Ratio",
+   "no_copy": 1,
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Cargo Order",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "links": [
+  {
+   "group": "Billing",
+   "link_doctype": "Sales Invoice",
+   "link_fieldname": "cargo_order"
+  }
+ ],
+ "modified": "2026-12-24 19:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "MaalNiti",
+ "name": "Cargo Order",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Cargo Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Cargo User",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "customer_name,origin,destination,status",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "customer_name",
+ "track_changes": 1
+}

@@ -1,0 +1,236 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:truck_type",
+ "creation": "2026-12-24 19:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "truck_type",
+  "body_type",
+  "disabled",
+  "column_break_1",
+  "payload_kg",
+  "average_speed",
+  "max_distance_km",
+  "space_section",
+  "length_cm",
+  "width_cm",
+  "column_break_2",
+  "height_cm",
+  "volume_cbm",
+  "fuel_section",
+  "fuel_type",
+  "empty_consumption",
+  "column_break_3",
+  "full_consumption",
+  "cooling_consumption",
+  "cost_section",
+  "cost_per_km",
+  "column_break_4",
+  "fixed_cost"
+ ],
+ "fields": [
+  {
+   "fieldname": "truck_type",
+   "fieldtype": "Data",
+   "label": "Truck Type",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "body_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Body Type",
+   "options": "Cargo Body Type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Disabled"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "payload_kg",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Payload (kg)",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "default": "50",
+   "fieldname": "average_speed",
+   "fieldtype": "Float",
+   "label": "Average Speed (km/h)",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "description": "For electric or small trucks that should stay local. Zero means no limit.",
+   "fieldname": "max_distance_km",
+   "fieldtype": "Float",
+   "label": "Longest One-way Trip (km)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "space_section",
+   "fieldtype": "Section Break",
+   "label": "Load Space (Inside Measurements)"
+  },
+  {
+   "fieldname": "length_cm",
+   "fieldtype": "Float",
+   "label": "Length (cm)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "width_cm",
+   "fieldtype": "Float",
+   "label": "Width (cm)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "For open bodies, enter the height you allow the load to reach",
+   "fieldname": "height_cm",
+   "fieldtype": "Float",
+   "label": "Height (cm)",
+   "non_negative": 1
+  },
+  {
+   "description": "Worked out from the measurements when left at zero",
+   "fieldname": "volume_cbm",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Volume (m\u00b3)",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "fuel_section",
+   "fieldtype": "Section Break",
+   "label": "Fuel"
+  },
+  {
+   "fieldname": "fuel_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Fuel Type",
+   "options": "Cargo Fuel Type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "empty_consumption",
+   "fieldtype": "Float",
+   "label": "Empty Consumption per 100 km",
+   "non_negative": 1,
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "full_consumption",
+   "fieldtype": "Float",
+   "label": "Full Load Consumption per 100 km",
+   "non_negative": 1,
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "description": "Used only for loads that need temperature control",
+   "fieldname": "cooling_consumption",
+   "fieldtype": "Float",
+   "label": "Cooling Consumption per Hour",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "cost_section",
+   "fieldtype": "Section Break",
+   "label": "Running Cost (Excluding Fuel)"
+  },
+  {
+   "description": "Tolls, tyres, maintenance, driver",
+   "fieldname": "cost_per_km",
+   "fieldtype": "Currency",
+   "label": "Cost per km",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fixed_cost",
+   "fieldtype": "Currency",
+   "label": "Fixed Cost per Load",
+   "non_negative": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [
+  {
+   "group": "",
+   "link_doctype": "Cargo Truck",
+   "link_fieldname": "truck_type"
+  }
+ ],
+ "modified": "2026-12-24 19:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "MaalNiti",
+ "name": "Cargo Truck Type",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Cargo Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Cargo User"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

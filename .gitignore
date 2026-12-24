@@ -3,4 +3,4 @@ __pycache__/
 *.egg-info
 .DS_Store
 node_modules/
-cargo_management/public/dist/
+maalniti/public/dist/
