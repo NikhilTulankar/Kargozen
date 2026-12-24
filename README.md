@@ -1,6 +1,6 @@
-# MaalNiti
+# Kargozen
 
-*Maal* (goods) + *niti* (strategy): an ERPNext app for logistics teams. It suggests the best truck for a load, calculates fuel and CO2e, and tracks the order through to the Sales Invoice.
+*Cargo* + *zen*: an ERPNext app for logistics teams. It suggests the best truck for a load, calculates fuel and CO2e, and tracks the order through to the Sales Invoice.
 
 Author: Nikhil Tulankar (tulankarnikhil9@gmail.com). Licence: MIT.
 Requires Frappe and ERPNext version 16 or later.
@@ -10,20 +10,20 @@ Requires Frappe and ERPNext version 16 or later.
 ```bash
 # from the bench folder
 bench get-app https://github.com/resilient-tech/india-compliance --branch version-16   # for GST and e-way bills
-bench get-app /path/to/maalniti      # or the URL of your Git repository
+bench get-app /path/to/kargozen      # or the URL of your Git repository
 bench --site your.site install-app india_compliance
-bench --site your.site install-app maalniti
+bench --site your.site install-app kargozen
 bench build
 bench restart                        # production only
 ```
 
 India Compliance is optional: everything except the e-way bill works without it.
 
-If you installed the earlier `cargo_management` version of this app, remove it first with `bench --site your.site uninstall-app cargo_management`. **This deletes the records you entered in it**, so export anything you want to keep.
+If you installed an earlier version of this app (`cargo_management` or `maalniti`), remove it first with `bench --site your.site uninstall-app` and that name. **This deletes the records you entered in it**, so export anything you want to keep.
 
 Give users the **Cargo User** or **Cargo Manager** role. They also need normal ERPNext read access to Customer, Company, Driver and Item, for example through Sales User. Delivery Notes need Stock User, and invoices need Accounts User.
 
-To try it quickly, finish the ERPNext setup wizard, then open **MaalNiti Settings** and press **Load Demo Data**. Demo prices and truck specifications are examples.
+To try it quickly, finish the ERPNext setup wizard, then open **Kargozen Settings** and press **Load Demo Data**. Demo prices and truck specifications are examples.
 
 ## From Sales Order to e-way bill
 
@@ -37,7 +37,7 @@ To try it quickly, finish the ERPNext setup wizard, then open **MaalNiti Setting
 
 You can also start from an existing Delivery Note with Create > Cargo Order.
 
-The e-way bill number comes back to the Cargo Order and waybill. If a trip starts without one, the app warns, stops or stays silent, as chosen in MaalNiti Settings. That check compares the value with the GST Settings threshold only. State rules and exempt goods are for you to judge.
+The e-way bill number comes back to the Cargo Order and waybill. If a trip starts without one, the app warns, stops or stays silent, as chosen in Kargozen Settings. That check compares the value with the GST Settings threshold only. State rules and exempt goods are for you to judge.
 
 Turn on **Enable e-Waybill** in GST Settings, and **e-Waybill from Delivery Note** if you use the challan route. A truck's Registration No must be its real number plate, because it is printed on the e-way bill.
 
@@ -100,5 +100,5 @@ Submit an order to book the truck, then use the **Tracking** menu: Start Trip, U
 
 ```bash
 bench --site test.site set-config allow_tests true
-bench --site test.site run-tests --app maalniti
+bench --site test.site run-tests --app kargozen
 ```

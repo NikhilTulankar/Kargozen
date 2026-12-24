@@ -1,0 +1,19 @@
+{
+ "creation": "2026-12-24 20:00:00.000000",
+ "custom_format": 1,
+ "disabled": 0,
+ "doc_type": "Cargo Order",
+ "docstatus": 0,
+ "doctype": "Print Format",
+ "font_size": 0,
+ "html": "{%- set currency = frappe.db.get_value(\"Company\", doc.company, \"default_currency\") -%}\n<style>\n.wb td, .wb th { padding: 5px 8px !important; border: 1px solid #999; vertical-align: top; }\n.wb { width: 100%; border-collapse: collapse; margin-bottom: 14px; }\n.wb .n { text-align: right; }\n.wb small { color: #555; display: block; }\n</style>\n<table class=\"wb\"><tr>\n<td style=\"width:60%\"><h3 style=\"margin:0\">{{ _(\"Cargo Waybill\") }}</h3>{{ doc.company | e }}</td>\n<td><small>{{ _(\"Order\") }}</small><b>{{ doc.name }}</b><small>{{ _(\"Tracking No\") }}</small>{{ doc.tracking_no }}{% if doc.ewaybill %}<small>{{ _(\"E-way Bill No\") }}</small>{{ doc.ewaybill }}{% endif %}</td>\n</tr></table>\n<table class=\"wb\">\n<tr><td style=\"width:50%\"><small>{{ _(\"Customer\") }}</small>{{ (doc.customer_name or doc.customer) | e }}{% if doc.customer_reference %}<br>{{ _(\"Ref\") }}: {{ doc.customer_reference | e }}{% endif %}</td>\n<td><small>{{ _(\"Load Type\") }}</small>{{ doc.load_type | e }}{% if doc.handling_instructions %}<br>{{ doc.handling_instructions | e }}{% endif %}</td></tr>\n<tr><td><small>{{ _(\"Pickup\") }}</small>{{ doc.origin | e }}<br>{{ doc.get_formatted(\"pickup_time\") }}</td>\n<td><small>{{ _(\"Delivery\") }}</small>{{ doc.destination | e }}<br>{{ doc.get_formatted(\"eta\") if doc.eta else \"\" }}</td></tr>\n<tr><td><small>{{ _(\"Transport\") }}</small>{{ doc.transport_mode | e }}{% if doc.is_road %}, {{ (doc.truck or doc.hired_vehicle_no or \"\") | e }} {{ (doc.truck_type or \"\") | e }}{% endif %}</td>\n<td><small>{{ _(\"Driver\") }}</small>{{ (doc.driver_name or \"\") | e }}</td></tr>\n</table>\n<table class=\"wb\"><thead><tr><th>#</th><th>{{ _(\"Description\") }}</th><th class=\"n\">{{ _(\"Qty\") }}</th><th class=\"n\">{{ _(\"Size (cm)\") }}</th><th class=\"n\">{{ _(\"Weight (kg)\") }}</th><th class=\"n\">{{ _(\"Volume (m\u00b3)\") }}</th></tr></thead><tbody>\n{% for row in doc.packages %}<tr><td>{{ row.idx }}</td><td>{{ row.description | e }}{% if not row.stackable %} ({{ _(\"do not stack\") }}){% endif %}</td><td class=\"n\">{{ row.qty }}</td>\n<td class=\"n\">{% if row.length_cm %}{{ \"%g x %g x %g\" | format(row.length_cm, row.width_cm, row.height_cm) }}{% endif %}</td><td class=\"n\">{{ frappe.utils.fmt_money(row.total_weight_kg, 1) }}</td><td class=\"n\">{{ \"%.3f\" | format(row.total_volume_cbm) }}</td></tr>{% endfor %}\n<tr><th colspan=\"2\">{{ _(\"Total\") }}</th><th class=\"n\">{{ doc.total_packages }}</th><th></th><th class=\"n\">{{ frappe.utils.fmt_money(doc.total_weight_kg, 1) }}</th><th class=\"n\">{{ \"%.3f\" | format(doc.total_volume_cbm) }}</th></tr>\n</tbody></table>\n<p>{{ _(\"Estimated emissions\") }}: {{ \"%.1f\" | format(doc.co2e_kg or 0) }} kg CO2e ({{ _(\"well to wheel\") }})</p>\n<table class=\"wb\" style=\"margin-top:30px\"><tr>{% for who in (_(\"Sender\"), _(\"Driver\"), _(\"Receiver\")) %}<td style=\"height:80px;width:33%\"><small>{{ who }}: {{ _(\"name, signature, date\") }}</small></td>{% endfor %}</tr></table>\n",
+ "idx": 0,
+ "modified": "2026-12-24 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Kargozen",
+ "name": "Cargo Waybill",
+ "owner": "Administrator",
+ "print_format_type": "Jinja",
+ "raw_printing": 0,
+ "standard": "Yes"
+}

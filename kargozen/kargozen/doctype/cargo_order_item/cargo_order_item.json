@@ -1,0 +1,192 @@
+{
+ "actions": [],
+ "creation": "2026-12-24 20:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "description",
+  "qty",
+  "unit_weight_kg",
+  "length_cm",
+  "width_cm",
+  "height_cm",
+  "stackable",
+  "column_break_1",
+  "unit_volume_cbm",
+  "rotatable",
+  "total_weight_kg",
+  "total_volume_cbm",
+  "goods_section",
+  "item_code",
+  "goods_qty",
+  "column_break_2",
+  "goods_uom",
+  "qty_per_package",
+  "so_detail",
+  "dn_detail"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "description",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Description",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "default": "1",
+   "fieldname": "qty",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Qty",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "unit_weight_kg",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Weight Each (kg)",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "length_cm",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Length (cm)",
+   "non_negative": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "width_cm",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Width (cm)",
+   "non_negative": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "height_cm",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Height (cm)",
+   "non_negative": 1
+  },
+  {
+   "columns": 1,
+   "default": "1",
+   "fieldname": "stackable",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Stackable"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Worked out from the measurements; type it in only if you do not have them",
+   "fieldname": "unit_volume_cbm",
+   "fieldtype": "Float",
+   "label": "Volume Each (m\u00b3)",
+   "non_negative": 1,
+   "precision": "4"
+  },
+  {
+   "default": "1",
+   "fieldname": "rotatable",
+   "fieldtype": "Check",
+   "label": "Can Be Turned on the Floor"
+  },
+  {
+   "columns": 1,
+   "fieldname": "total_weight_kg",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Total Weight (kg)",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "total_volume_cbm",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Total Volume (m\u00b3)",
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "depends_on": "item_code",
+   "fieldname": "goods_section",
+   "fieldtype": "Section Break",
+   "label": "Goods Inside"
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "description": "This quantity goes on the Delivery Note",
+   "fieldname": "goods_qty",
+   "fieldtype": "Float",
+   "label": "Item Quantity in These Packages",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "goods_uom",
+   "fieldtype": "Link",
+   "label": "Item Unit",
+   "options": "UOM",
+   "read_only": 1
+  },
+  {
+   "fieldname": "qty_per_package",
+   "fieldtype": "Float",
+   "label": "Item Quantity per Package",
+   "read_only": 1
+  },
+  {
+   "fieldname": "so_detail",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Sales Order Row",
+   "no_copy": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "dn_detail",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Delivery Note Row",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-24 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Kargozen",
+ "name": "Cargo Order Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

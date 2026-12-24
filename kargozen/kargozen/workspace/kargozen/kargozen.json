@@ -1,0 +1,80 @@
+{
+ "app": "kargozen",
+ "charts": [
+  {
+   "chart_name": "Cargo Orders by Month",
+   "label": "Cargo Orders by Month"
+  },
+  {
+   "chart_name": "Cargo CO2e by Month (kg)",
+   "label": "Cargo CO2e by Month (kg)"
+  }
+ ],
+ "content": "[{\"id\": \"cm_h1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Kargozen</b></span>\", \"col\": 12}}, {\"id\": \"cm_n0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Cargo In Transit\", \"col\": 3}}, {\"id\": \"cm_n1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Cargo Awaiting Pickup\", \"col\": 3}}, {\"id\": \"cm_n2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Cargo Trucks Available\", \"col\": 3}}, {\"id\": \"cm_n3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"CO2e This Year (kg)\", \"col\": 3}}, {\"id\": \"cm_c0\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Cargo Orders by Month\", \"col\": 6}}, {\"id\": \"cm_c1\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Cargo CO2e by Month (kg)\", \"col\": 6}}, {\"id\": \"cm_h2\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"cm_s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Load Planner\", \"col\": 3}}, {\"id\": \"cm_s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Cargo Order\", \"col\": 3}}, {\"id\": \"cm_s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trucks\", \"col\": 3}}, {\"id\": \"cm_s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Truck Performance\", \"col\": 3}}]",
+ "creation": "2026-12-24 20:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "truck",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Kargozen",
+ "links": [],
+ "modified": "2026-12-24 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Kargozen",
+ "name": "Kargozen",
+ "number_cards": [
+  {
+   "label": "Cargo In Transit",
+   "number_card_name": "Cargo In Transit"
+  },
+  {
+   "label": "Cargo Awaiting Pickup",
+   "number_card_name": "Cargo Awaiting Pickup"
+  },
+  {
+   "label": "Cargo Trucks Available",
+   "number_card_name": "Cargo Trucks Available"
+  },
+  {
+   "label": "CO2e This Year (kg)",
+   "number_card_name": "CO2e This Year (kg)"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [],
+ "sequence_id": 30.0,
+ "shortcuts": [
+  {
+   "label": "Load Planner",
+   "link_to": "cargo-load-planner",
+   "type": "Page"
+  },
+  {
+   "doc_view": "New",
+   "label": "New Cargo Order",
+   "link_to": "Cargo Order",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "List",
+   "label": "Trucks",
+   "link_to": "Cargo Truck",
+   "type": "DocType"
+  },
+  {
+   "label": "Truck Performance",
+   "link_to": "Truck Performance",
+   "type": "Report"
+  }
+ ],
+ "title": "Kargozen",
+ "type": "Workspace"
+}
