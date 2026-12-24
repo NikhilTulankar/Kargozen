@@ -1,0 +1,209 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:registration_no",
+ "creation": "2026-12-24 16:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "registration_no",
+  "truck_type",
+  "status",
+  "hazmat_approved",
+  "column_break_1",
+  "company",
+  "default_driver",
+  "vehicle",
+  "current_location",
+  "compliance_section",
+  "insurance_expiry",
+  "fitness_expiry",
+  "column_break_2",
+  "permit_expiry",
+  "next_service_date",
+  "learning_section",
+  "learned_fuel_factor",
+  "learned_trips",
+  "column_break_3",
+  "on_time_rate"
+ ],
+ "fields": [
+  {
+   "fieldname": "registration_no",
+   "fieldtype": "Data",
+   "label": "Registration No",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "truck_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Truck Type",
+   "options": "Cargo Truck Type",
+   "reqd": 1
+  },
+  {
+   "default": "Available",
+   "description": "On Trip is set and cleared by cargo orders",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Available\nOn Trip\nUnder Maintenance\nInactive",
+   "reqd": 1
+  },
+  {
+   "fieldname": "hazmat_approved",
+   "fieldtype": "Check",
+   "label": "Approved for Hazardous Goods"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "default_driver",
+   "fieldtype": "Link",
+   "label": "Default Driver",
+   "options": "Driver"
+  },
+  {
+   "fieldname": "vehicle",
+   "fieldtype": "Link",
+   "label": "ERPNext Vehicle",
+   "options": "Vehicle"
+  },
+  {
+   "fieldname": "current_location",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Current Location"
+  },
+  {
+   "fieldname": "compliance_section",
+   "fieldtype": "Section Break",
+   "label": "Documents and Service"
+  },
+  {
+   "description": "A truck is not suggested for a trip that ends after an expiry date",
+   "fieldname": "insurance_expiry",
+   "fieldtype": "Date",
+   "label": "Insurance Expiry"
+  },
+  {
+   "fieldname": "fitness_expiry",
+   "fieldtype": "Date",
+   "label": "Fitness Certificate Expiry"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "permit_expiry",
+   "fieldtype": "Date",
+   "label": "Permit Expiry"
+  },
+  {
+   "fieldname": "next_service_date",
+   "fieldtype": "Date",
+   "label": "Next Service Date"
+  },
+  {
+   "fieldname": "learning_section",
+   "fieldtype": "Section Break",
+   "label": "What the App Has Learned"
+  },
+  {
+   "default": "1",
+   "description": "1.10 means this truck burns 10% more than its type specification",
+   "fieldname": "learned_fuel_factor",
+   "fieldtype": "Float",
+   "label": "Fuel Correction",
+   "no_copy": 1,
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "learned_trips",
+   "fieldtype": "Int",
+   "label": "Trips Learned From",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "on_time_rate",
+   "fieldtype": "Percent",
+   "label": "On-time Rate",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [
+  {
+   "group": "",
+   "link_doctype": "Cargo Order",
+   "link_fieldname": "truck"
+  }
+ ],
+ "modified": "2026-12-24 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cargo Management",
+ "name": "Cargo Truck",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Cargo Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Cargo User"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "truck_type,status",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

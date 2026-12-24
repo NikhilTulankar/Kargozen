@@ -1,0 +1,82 @@
+# Cargo Management
+
+An ERPNext app for logistics teams. It suggests the best truck for a load, calculates fuel and CO2e, and tracks the order through to the Sales Invoice.
+
+Author: Nikhil Tulankar (tulankarnikhil9@gmail.com). Licence: MIT.
+Requires Frappe and ERPNext version 16 or later.
+
+## Install
+
+```bash
+# from the bench folder
+bench get-app /path/to/cargo_management      # or the URL of your Git repository
+bench --site your.site install-app cargo_management
+bench build --app cargo_management
+bench restart                                # production only
+```
+
+Give users the **Cargo User** or **Cargo Manager** role. They also need normal ERPNext read access to Customer, Company, Driver and Item, for example through Sales User. Creating invoices needs Accounts User.
+
+To try it quickly, finish the ERPNext setup wizard, then open **Cargo Management Settings** and press **Load Demo Data**. Demo prices and truck specifications are examples.
+
+## Set up your own data
+
+1. **Fuel Type**: enter your price per unit. Emission factors are filled in; check that they suit your country.
+2. **Truck Type**: payload, inside measurements, empty and full-load consumption per 100 km, running cost.
+3. **Cargo Truck**: one record per vehicle, with document expiry dates and hazardous approval.
+4. **Cargo Route**: distance, terrain and road type for trips you repeat.
+5. **Transport Mode**: cost per tonne-km for rail, sea and air, if you use them. Sea is offered only on routes that list it under Also Possible By.
+6. **Settings**: Freight Item, target margin, driving hours per day.
+
+## How a truck is chosen
+
+**Step 1, hard rules.** A truck is ruled out, with the reason shown, if:
+
+- its body does not suit the load type, or it lacks temperature control or hazardous approval
+- a package is too large or too heavy, or the load needs too many round trips
+- the trip is longer than the truck type's limit (useful for electric and small trucks)
+- the route is long and it would need repeat trips while another truck can take everything at once
+- it is under maintenance, inactive, or booked on an overlapping trip
+- its insurance, fitness certificate or permit expires before the trip ends
+
+Fit is checked by placing the packages in the load space in 3D, respecting Stackable and Can Be Turned. If measurements are missing, only weight and volume are compared, and the suggestion says so.
+
+**Step 2, scoring.** The remaining trucks get 0 to 100 on cost, carbon, time, use of space and on-time record. The order's priority (Balanced, Lowest Cost, Lowest Carbon, Fastest) sets the weights. Trucks that miss the deliver-before time rank last.
+
+**Step 3, learning.** At delivery the dispatcher enters actual fuel. The app compares it with the estimate and corrects later estimates for that truck and truck type. The correction is gradual, and implausible figures are ignored.
+
+If none of your trucks fits, the app suggests truck types to hire.
+
+**AI advisor (optional).** Connect any OpenAI-compatible language model in Settings to get a short written recommendation on the order. It reads the calculated options and cannot change them. Load, place names, route and truck figures are sent to that service; customer names are not.
+
+## Formulas
+
+| Figure | Calculation |
+| --- | --- |
+| Consumption per 100 km | empty + (full - empty) x load / payload |
+| Fuel | (loaded km + empty km) x consumption x terrain and road surcharge, plus cooling fuel, x learned correction |
+| Fuel to fill | fuel x (1 + reserve) |
+| CO2e, well to wheel | fuel x (exhaust factor + upstream factor) |
+| Intensity | CO2e / (tonnes x one-way km) |
+| Cost | fuel x price + km x cost per km + fixed cost x loads |
+| Other modes | tonnes x km x factor per tonne-km |
+
+Default emission factors: UK Government GHG Conversion Factors 2026 for fuels and freight modes; CEA CO2 Baseline Database v22.0 (India, FY 2025-26) for grid electricity. The CEA figure is CO2 only. All are editable. Terrain and road surcharges, speeds, and rail, sea and air distances and waiting times are planning assumptions: adjust them to your operation.
+
+## Tracking and billing
+
+Submit an order to book the truck, then use the **Tracking** menu: Start Trip, Update Location, Put on Hold, Mark Delivered. Customers follow it at `/cargo-tracking` with the tracking number; that page shows no prices or names. **Create > Sales Invoice** bills freight and services. The **Cargo Waybill** print format is included.
+
+## Limits
+
+- Distance is entered by you or taken from a Cargo Route. There is no map service or GPS connection.
+- One order uses one truck (with repeat trips if needed). Orders are not combined into shared loads.
+- Axle load limits and legal weight limits are not checked.
+- Rail, sea and air figures exclude the road leg to and from the terminal.
+
+## Tests
+
+```bash
+bench --site test.site set-config allow_tests true
+bench --site test.site run-tests --app cargo_management
+```

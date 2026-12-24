@@ -1,0 +1,43 @@
+{% extends "templates/web.html" %}
+{% block title %}{{ _("Track Your Cargo") }}{% endblock %}
+{% block page_content %}
+<style>
+.ct { max-width: 640px; margin: 24px auto 64px; }
+.ct form { display: flex; gap: 8px; margin: 16px 0 28px; }
+.ct form input { flex: 1; min-width: 0; }
+.ct dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 20px 0 28px; }
+.ct dt { font-weight: 400; font-size: 13px; color: var(--text-muted, #666); }
+.ct dd { margin: 0; overflow-wrap: anywhere; }
+.ct ol { list-style: none; margin: 0; padding: 0 0 0 20px; border-left: 2px solid #cfd8d4; }
+.ct li { position: relative; padding-bottom: 20px; }
+.ct li::before { content: ""; position: absolute; left: -26px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: #9fb3ab; }
+.ct li:first-child::before { background: #16794c; }
+.ct li time { font-size: 13px; color: var(--text-muted, #666); }
+</style>
+<div class="ct">
+	<h1>{{ _("Track Your Cargo") }}</h1>
+	<form method="get" action="/cargo-tracking">
+		<input class="form-control" name="no" value="{{ number | e }}" aria-label="{{ _('Tracking number') }}" placeholder="{{ _('Tracking number') }}" maxlength="20" required>
+		<button class="btn btn-primary">{{ _("Track") }}</button>
+	</form>
+	{% if order %}
+	<h2>{{ _(order.status) }}</h2>
+	<dl>
+		<div><dt>{{ _("From") }}</dt><dd>{{ order.origin | e }}</dd></div>
+		<div><dt>{{ _("To") }}</dt><dd>{{ order.destination | e }}</dd></div>
+		{% if order.delivered_at %}<div><dt>{{ _("Delivered") }}</dt><dd>{{ order.delivered_at }}</dd></div>
+		{% elif order.eta %}<div><dt>{{ _("Expected delivery") }}</dt><dd>{{ order.eta }}</dd></div>{% endif %}
+		<div><dt>{{ _("Packages") }}</dt><dd>{{ order.packages }}, {{ _(order.mode) | e }}</dd></div>
+		<div><dt>{{ _("Emissions") }}</dt><dd>{{ order.co2e }} kg CO2e</dd></div>
+	</dl>
+	<ol>
+		{% for event in order.events %}
+		<li><strong>{{ _(event.status) | e }}</strong>{% if event.location %}, {{ event.location | e }}{% endif %}<br>
+		<time>{{ event.time }}</time>{% if event.remarks %}<br>{{ event.remarks | e }}{% endif %}</li>
+		{% endfor %}
+	</ol>
+	{% elif number %}
+	<p>{{ _("No shipment was found with this number. Check it against your waybill and try again.") }}</p>
+	{% endif %}
+</div>
+{% endblock %}

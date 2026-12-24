@@ -1,0 +1,122 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:load_type",
+ "creation": "2026-12-24 16:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "load_type",
+  "is_hazardous",
+  "needs_cooling",
+  "column_break_1",
+  "is_fragile",
+  "suitability_section",
+  "body_types",
+  "handling_section",
+  "handling_instructions"
+ ],
+ "fields": [
+  {
+   "fieldname": "load_type",
+   "fieldtype": "Data",
+   "label": "Load Type",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "description": "Only trucks approved for hazardous goods are suggested",
+   "fieldname": "is_hazardous",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Hazardous"
+  },
+  {
+   "description": "Adds cooling fuel and allows only temperature controlled bodies",
+   "fieldname": "needs_cooling",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Needs Temperature Control"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "New packages default to not stackable",
+   "fieldname": "is_fragile",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Fragile"
+  },
+  {
+   "fieldname": "suitability_section",
+   "fieldtype": "Section Break",
+   "label": "Suitable Truck Bodies"
+  },
+  {
+   "description": "Leave empty to allow any body",
+   "fieldname": "body_types",
+   "fieldtype": "Table",
+   "label": "Suitable Bodies",
+   "options": "Cargo Load Type Body"
+  },
+  {
+   "fieldname": "handling_section",
+   "fieldtype": "Section Break",
+   "label": "Handling"
+  },
+  {
+   "fieldname": "handling_instructions",
+   "fieldtype": "Small Text",
+   "label": "Handling Instructions"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-24 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cargo Management",
+ "name": "Cargo Load Type",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Cargo Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Cargo User"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
