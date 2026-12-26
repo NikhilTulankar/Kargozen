@@ -1,43 +1,113 @@
-{% extends "templates/web.html" %}
-{% block title %}{{ _("Track Your Cargo") }}{% endblock %}
-{% block page_content %}
-<style>
-.ct { max-width: 640px; margin: 24px auto 64px; }
-.ct form { display: flex; gap: 8px; margin: 16px 0 28px; }
-.ct form input { flex: 1; min-width: 0; }
-.ct dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 20px 0 28px; }
-.ct dt { font-weight: 400; font-size: 13px; color: var(--text-muted, #666); }
-.ct dd { margin: 0; overflow-wrap: anywhere; }
-.ct ol { list-style: none; margin: 0; padding: 0 0 0 20px; border-left: 2px solid #cfd8d4; }
-.ct li { position: relative; padding-bottom: 20px; }
-.ct li::before { content: ""; position: absolute; left: -26px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: #9fb3ab; }
-.ct li:first-child::before { background: #16794c; }
-.ct li time { font-size: 13px; color: var(--text-muted, #666); }
-</style>
-<div class="ct">
-	<h1>{{ _("Track Your Cargo") }}</h1>
-	<form method="get" action="/cargo-tracking">
-		<input class="form-control" name="no" value="{{ number | e }}" aria-label="{{ _('Tracking number') }}" placeholder="{{ _('Tracking number') }}" maxlength="20" required>
-		<button class="btn btn-primary">{{ _("Track") }}</button>
-	</form>
+{%- macro stone(place, note) -%}
+<div class="stone"><span class="stone-cap"></span><b>{{ place | e }}</b><small>{{ note }}</small></div>
+{%- endmacro -%}
+<!DOCTYPE html>
+<html lang="{{ lang or 'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#00573f">
+<title>{% if order %}{{ _(order.status) }}: {{ order.origin | e }} - {{ order.destination | e }}{% else %}{{ _("Track your cargo") }}{% endif %}</title>
+<link rel="icon" href="/assets/kargozen/images/kargozen-logo.svg">
+<link rel="stylesheet" href="/assets/kargozen/css/cargo_tracking.css?v=3">
+</head>
+<body>
+<header class="top">
+	<img src="/assets/kargozen/images/kargozen-logo.svg" alt="" width="36" height="36">
+	<span>{{ (company or "Kargozen") | e }}</span>
+</header>
+<main>
+	<section class="sign {{ 'sign-small' if order }}">
+		<div class="sign-face">
+			<h1>{{ _("Track your cargo") }}</h1>
+			{% if not order %}<p>{{ _("Enter the tracking number from your waybill or message. It starts with CM.") }}</p>{% endif %}
+			<form method="get" action="/cargo-tracking" id="track-form">
+				<label for="no">{{ _("Tracking number") }}</label>
+				<div class="field">
+					<input id="no" name="no" value="{{ number | e }}" placeholder="CM12AB34CD56EF" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" required {% if problem %}aria-invalid="true" aria-describedby="problem"{% endif %} {% if not order %}autofocus{% endif %}>
+					<button>{{ _("Track") }}</button>
+				</div>
+			</form>
+			{% if problem %}
+			<p class="problem" id="problem" role="alert">
+				{% if problem == "wrong_format" %}{{ _("That is not a tracking number. Look for the 14 characters that start with CM. An order or invoice number will not work here.") }}
+				{% else %}{{ _("No shipment has this number. Check each character against your waybill. If it is right, ask the sender whether the order is confirmed.") }}{% endif %}
+			</p>
+			{% endif %}
+		</div>
+	</section>
+
+	<div id="result" {% if order and order.status != "Delivered" %}data-live="1"{% endif %}>
 	{% if order %}
-	<h2>{{ _(order.status) }}</h2>
-	<dl>
-		<div><dt>{{ _("From") }}</dt><dd>{{ order.origin | e }}</dd></div>
-		<div><dt>{{ _("To") }}</dt><dd>{{ order.destination | e }}</dd></div>
-		{% if order.delivered_at %}<div><dt>{{ _("Delivered") }}</dt><dd>{{ order.delivered_at }}</dd></div>
-		{% elif order.eta %}<div><dt>{{ _("Expected delivery") }}</dt><dd>{{ order.eta }}</dd></div>{% endif %}
-		<div><dt>{{ _("Packages") }}</dt><dd>{{ order.packages }}, {{ _(order.mode) | e }}</dd></div>
-		<div><dt>{{ _("Emissions") }}</dt><dd>{{ order.co2e }} kg CO2e</dd></div>
-	</dl>
-	<ol>
-		{% for event in order.events %}
-		<li><strong>{{ _(event.status) | e }}</strong>{% if event.location %}, {{ event.location | e }}{% endif %}<br>
-		<time>{{ event.time }}</time>{% if event.remarks %}<br>{{ event.remarks | e }}{% endif %}</li>
-		{% endfor %}
-	</ol>
-	{% elif number %}
-	<p>{{ _("No shipment was found with this number. Check it against your waybill and try again.") }}</p>
+	{% set headline = {
+		"Booked": _("Booked, waiting for pickup"),
+		"In Transit": _("On the way to {0}").format(order.destination),
+		"On Hold": _("On hold"),
+		"Delivered": _("Delivered in {0}").format(order.destination),
+	} %}
+	<section class="state" aria-live="polite">
+		<h2>{{ headline.get(order.status, _(order.status)) | e }}</h2>
+		<p>
+		{% if order.delivered_at %}{{ _("Delivered on {0}").format(order.delivered_at) }}
+		{% elif order.late %}{{ _("Running later than planned. It was expected by {0}.").format(order.eta) }}
+		{% elif order.eta %}{{ _("Expected by {0}").format(order.eta) }}{% endif %}
+		{% if order.last_seen %}<br>{{ _("Last seen at {0}").format(order.last_seen) | e }}{% endif %}
+		</p>
+	</section>
+
+	<section class="journey {{ 'is-done' if order.status == 'Delivered' }} {{ 'is-held' if order.status == 'On Hold' }}" role="img" aria-label="{{ _('{0} to {1}, {2} km').format(order.origin, order.destination, order.distance_km) | e }}">
+		<div class="stones">
+			{{ stone(order.origin, _("Pickup")) }}
+			{{ stone(order.destination, _("{0} km").format(order.distance_km)) }}
+		</div>
+		<div class="{{ 'road' if order.is_road else 'line' }}">
+			<div class="run"><div class="vehicle" style="left: {{ order.progress }}%">
+			{% if order.is_road %}
+			<svg viewBox="0 0 120 62" width="120" height="62" aria-hidden="true">
+				<path d="M3 8h72v42H3z" fill="#f5b70a"/><path d="M3 8h72v7H3z" fill="#c8102e"/><path d="M3 43h72v7H3z" fill="#00573f"/>
+				<path d="M12 29l6-7 6 7-6 7zM33 29l6-7 6 7-6 7zM54 29l6-7 6 7-6 7z" fill="#fff"/>
+				<path d="M79 17h20c3 0 5 1 6 4l6 14c3 1 5 3 5 6v9H79z" fill="#c8102e"/><path d="M85 22h12c2 0 3 1 4 3l4 10H85z" fill="#cfe6ee"/><path d="M112 40h4v5h-4z" fill="#ffe9a8"/>
+				<path d="M0 48h117v4H0z" fill="#23272b"/>
+				<g fill="#23272b" stroke="#fff" stroke-width="3"><circle cx="18" cy="52" r="7.5"/><circle cx="38" cy="52" r="7.5"/><circle cx="96" cy="52" r="7.5"/></g>
+			</svg>
+			{% else %}
+			<svg viewBox="0 0 84 46" width="84" height="46" aria-hidden="true"><path d="M2 4h80v40H2z" fill="#c8102e"/><path d="M12 10v28M22 10v28M32 10v28M42 10v28M52 10v28M62 10v28M72 10v28" stroke="#fff" stroke-width="3" opacity=".55"/></svg>
+			{% endif %}
+			</div></div>
+		</div>
+		{% if order.status in ("In Transit", "On Hold") %}<p class="road-note">{{ _("The position shown is estimated from the schedule.") }}</p>{% endif %}
+	</section>
+
+	<div class="lower">
+		<section class="log">
+			<h3>{{ _("Journey so far") }}</h3>
+			<ol>
+				{% for event in order.events %}
+				<li>
+					<time>{{ event.time }}</time>
+					<div><strong>{{ _(event.status) | e }}{% if event.location %}, {{ event.location | e }}{% endif %}</strong>
+					{% if event.remarks %}<p>{{ event.remarks | e }}</p>{% endif %}</div>
+				</li>
+				{% endfor %}
+			</ol>
+		</section>
+		<section class="facts">
+			<h3>{{ _("Shipment") }}</h3>
+			<dl>
+				<div><dt>{{ _("Tracking number") }}</dt><dd>{{ order.tracking_no }}</dd></div>
+				<div><dt>{{ _("Packages") }}</dt><dd>{{ order.packages }}</dd></div>
+				<div><dt>{{ _("Travels by") }}</dt><dd>{{ _(order.mode) | e }}</dd></div>
+				<div><dt>{{ _("Carbon footprint") }}</dt><dd>{{ order.co2e }} kg CO2e</dd></div>
+			</dl>
+			<button type="button" id="copy" data-link="/cargo-tracking?no={{ order.tracking_no }}" data-done="{{ _('Link copied') }}">{{ _("Copy tracking link") }}</button>
+			<p class="checked">{{ _("Checked at {0}").format(checked_at) }}{% if order.status != "Delivered" %}. {{ _("This page updates by itself.") }}{% endif %}</p>
+		</section>
+	</div>
 	{% endif %}
-</div>
-{% endblock %}
+	</div>
+</main>
+<script src="/assets/kargozen/js/cargo_tracking.js?v=3" defer></script>
+</body>
+</html>
