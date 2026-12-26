@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="{{ lang or 'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#00573f">
+<title>{{ _("Share trip location") }}</title>
+<link rel="icon" href="/assets/kargozen/images/kargozen-logo.svg">
+<link rel="stylesheet" href="/assets/kargozen/css/cargo_tracking.css?v=4">
+</head>
+<body>
+<header class="top driver">
+	<img src="/assets/kargozen/images/kargozen-logo.svg" alt="" width="36" height="36">
+	<span>{{ (order.company if order else "Kargozen") | e }}</span>
+</header>
+<main class="driver">
+{% if order %}
+	<section class="sign"><div class="sign-face">
+		<h1>{{ order.destination | e }}</h1>
+		<p>{{ _("From {0}").format(order.origin) | e }}</p>
+	</div></section>
+	<section class="share" id="share" data-key="{{ key | e }}"
+		data-off="{{ _('Location is not shared') }}" data-off-text="{{ _('Press the button and allow location when the phone asks.') }}"
+		data-on="{{ _('Sharing your location') }}" data-on-text="{{ _('Last sent at {time}. Keep this page open and the screen on.') }}"
+		data-find="{{ _('Finding your position') }}" data-find-text="{{ _('This can take a minute. It works best with a clear view of the sky.') }}"
+		data-wait="{{ _('Ready, waiting for the trip to start') }}" data-wait-text="{{ _('The office has not started this trip yet. Sharing begins by itself when it does.') }}"
+		data-offline="{{ _('No internet') }}" data-offline-text="{{ _('Positions are kept on this phone and sent when the connection returns.') }}"
+		data-denied="{{ _('Location is blocked') }}" data-denied-text="{{ _('Allow location for this site in the browser settings, then open the link again.') }}"
+		data-insecure="{{ _('This link cannot use GPS') }}" data-insecure-text="{{ _('The site needs a secure address (https). Please tell the office.') }}"
+		data-ended="{{ _('Trip finished') }}" data-ended-text="{{ _('Your location is no longer shared. You can close this page.') }}"
+		data-start="{{ _('Share my location') }}" data-stop="{{ _('Stop sharing') }}">
+		<div aria-live="polite"><h2></h2><p></p></div>
+		<button type="button"></button>
+	</section>
+	<p class="small">{{ _("Your location is sent to {0} and shown to the customer as the nearest town, or on a map if the office allows it. It stops when you press Stop, close this page, or the trip is delivered.").format(order.company) | e }}</p>
+	<script src="/assets/kargozen/js/cargo_driver.js?v=2" defer></script>
+{% else %}
+	<section class="share"><h2>{{ _("This link does not work") }}</h2><p>{{ _("The trip is finished, or the link is incomplete. Ask the office for a new one.") }}</p></section>
+{% endif %}
+</main>
+</body>
+</html>

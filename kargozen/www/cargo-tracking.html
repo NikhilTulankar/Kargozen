@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#00573f">
 <title>{% if order %}{{ _(order.status) }}: {{ order.origin | e }} - {{ order.destination | e }}{% else %}{{ _("Track your cargo") }}{% endif %}</title>
 <link rel="icon" href="/assets/kargozen/images/kargozen-logo.svg">
-<link rel="stylesheet" href="/assets/kargozen/css/cargo_tracking.css?v=3">
+<link rel="stylesheet" href="/assets/kargozen/css/cargo_tracking.css?v=4">
 </head>
 <body>
 <header class="top">
@@ -53,8 +53,12 @@
 		{% if order.delivered_at %}{{ _("Delivered on {0}").format(order.delivered_at) }}
 		{% elif order.late %}{{ _("Running later than planned. It was expected by {0}.").format(order.eta) }}
 		{% elif order.eta %}{{ _("Expected by {0}").format(order.eta) }}{% endif %}
-		{% if order.last_seen %}<br>{{ _("Last seen at {0}").format(order.last_seen) | e }}{% endif %}
+		{% if order.last_seen and not order.gps %}<br>{{ _("Last seen at {0}").format(order.last_seen) | e }}{% endif %}
 		</p>
+		{% if order.gps %}
+		<p class="gps {{ 'gps-on' if order.gps.active }}"><i></i><span><b>{{ (_("Live GPS: {0}") if order.gps.active else _("Last GPS position: {0}")).format(order.gps.place or _("between towns")) | e }}</b><br>
+		{{ _("Signal at {0}").format(order.gps.time) }}{% if order.gps.map %}. <a href="{{ order.gps.map }}" target="_blank" rel="noopener noreferrer">{{ _("Open on a map") }}</a>{% endif %}</span></p>
+		{% endif %}
 	</section>
 
 	<section class="journey {{ 'is-done' if order.status == 'Delivered' }} {{ 'is-held' if order.status == 'On Hold' }}" role="img" aria-label="{{ _('{0} to {1}, {2} km').format(order.origin, order.destination, order.distance_km) | e }}">
@@ -77,7 +81,7 @@
 			{% endif %}
 			</div></div>
 		</div>
-		{% if order.status in ("In Transit", "On Hold") %}<p class="road-note">{{ _("The position shown is estimated from the schedule.") }}</p>{% endif %}
+		{% if order.status in ("In Transit", "On Hold") %}<p class="road-note">{% if order.gps and order.gps.on_route %}{{ _("The position shown comes from the vehicle's GPS.") }}{% else %}{{ _("The position shown is estimated from the schedule.") }}{% endif %}</p>{% endif %}
 	</section>
 
 	<div class="lower">
@@ -87,7 +91,7 @@
 				{% for event in order.events %}
 				<li>
 					<time>{{ event.time }}</time>
-					<div><strong>{{ _(event.status) | e }}{% if event.location %}, {{ event.location | e }}{% endif %}</strong>
+					<div><strong>{% if event.status == "GPS" %}{{ _("Passed near {0}").format(event.location) | e }}{% else %}{{ _(event.status) | e }}{% if event.location %}, {{ event.location | e }}{% endif %}{% endif %}</strong>
 					{% if event.remarks %}<p>{{ event.remarks | e }}</p>{% endif %}</div>
 				</li>
 				{% endfor %}
@@ -108,6 +112,6 @@
 	{% endif %}
 	</div>
 </main>
-<script src="/assets/kargozen/js/cargo_tracking.js?v=3" defer></script>
+<script src="/assets/kargozen/js/cargo_tracking.js?v=4" defer></script>
 </body>
 </html>
