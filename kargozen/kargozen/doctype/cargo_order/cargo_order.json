@@ -1,7 +1,7 @@
 {
  "actions": [],
  "autoname": "naming_series:",
- "creation": "2026-12-24 20:00:00.000000",
+ "creation": "2026-12-26 15:00:00.000000",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
@@ -108,6 +108,9 @@
   "column_break_15",
   "delivered_at",
   "delivered_on_time",
+  "gps_section",
+  "gps_html",
+  "gps_key",
   "events_section",
   "tracking_events",
   "actual_section",
@@ -824,6 +827,27 @@
    "read_only": 1
   },
   {
+   "fieldname": "gps_section",
+   "fieldtype": "Section Break",
+   "label": "Live GPS"
+  },
+  {
+   "fieldname": "gps_html",
+   "fieldtype": "HTML",
+   "label": "Live GPS"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "gps_key",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "GPS Key",
+   "no_copy": 1,
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
    "fieldname": "events_section",
    "fieldtype": "Section Break"
   },
@@ -912,7 +936,7 @@
    "link_fieldname": "cargo_order"
   }
  ],
- "modified": "2026-12-24 20:00:00.000000",
+ "modified": "2026-12-26 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "Kargozen",
  "name": "Cargo Order",
