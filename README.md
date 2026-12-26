@@ -2,24 +2,22 @@
 
 *Cargo* + *zen*: an ERPNext app for logistics teams. It suggests the best truck for a load, calculates fuel and CO2e, and tracks the order through to the Sales Invoice.
 
-Author: Nikhil Tulankar (tulankarnikhil9@gmail.com). Licence: MIT.
-Requires Frappe and ERPNext version 16 or later.
 
 ## Install
 
 ```bash
 # from the bench folder
-bench get-app https://github.com/resilient-tech/india-compliance --branch version-16   # for GST and e-way bills
-bench get-app /path/to/kargozen      # or the URL of your Git repository
+bench get-app https://github.com/resilient-tech/india-compliance --branch version-16
+bench get-app /path/to/kargozen      
 bench --site your.site install-app india_compliance
 bench --site your.site install-app kargozen
 bench build
-bench restart                        # production only
+bench restart                        
 ```
 
 India Compliance is optional: everything except the e-way bill works without it.
 
-If you installed an earlier version of this app (`cargo_management` or `maalniti`), remove it first with `bench --site your.site uninstall-app` and that name. **This deletes the records you entered in it**, so export anything you want to keep.
+If you installed an earlier version of this app, remove it first with `bench --site your.site uninstall-app` and that name. **This deletes the records you entered in it**, so export anything you want to keep.
 
 Give users the **Cargo User** or **Cargo Manager** role. They also need normal ERPNext read access to Customer, Company, Driver and Item, for example through Sales User. Delivery Notes need Stock User, and invoices need Accounts User.
 
