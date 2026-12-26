@@ -230,6 +230,7 @@ class CargoOrder(Document):
 		self.refresh_truck()
 
 	def on_trash(self):
+		frappe.db.delete("Cargo Location Log", {"cargo_order": self.name})
 		self.refresh_truck()
 
 	def add_event(self, status, location=None, remarks=None):

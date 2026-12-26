@@ -2,7 +2,7 @@
  "actions": [],
  "allow_rename": 1,
  "autoname": "field:registration_no",
- "creation": "2026-12-24 20:00:00.000000",
+ "creation": "2026-12-26 15:00:00.000000",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
@@ -22,6 +22,10 @@
   "column_break_2",
   "permit_expiry",
   "next_service_date",
+  "gps_section",
+  "gps_id",
+  "column_break_4",
+  "last_gps_time",
   "learning_section",
   "learned_fuel_factor",
   "learned_trips",
@@ -120,6 +124,31 @@
    "label": "Next Service Date"
   },
   {
+   "fieldname": "gps_section",
+   "fieldtype": "Section Break",
+   "label": "GPS"
+  },
+  {
+   "description": "Made by the Set Up GPS button. Anyone with it can report a position for this truck, so share it only with the driver.",
+   "fieldname": "gps_id",
+   "fieldtype": "Data",
+   "label": "GPS Device ID",
+   "no_copy": 1,
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_gps_time",
+   "fieldtype": "Datetime",
+   "label": "Last GPS Signal",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
    "fieldname": "learning_section",
    "fieldtype": "Section Break",
    "label": "What the App Has Learned"
@@ -161,7 +190,7 @@
    "link_fieldname": "truck"
   }
  ],
- "modified": "2026-12-24 20:00:00.000000",
+ "modified": "2026-12-26 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "Kargozen",
  "name": "Cargo Truck",

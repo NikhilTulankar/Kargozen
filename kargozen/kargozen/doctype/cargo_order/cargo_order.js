@@ -21,6 +21,7 @@ frappe.ui.form.on("Cargo Order", {
 	refresh(frm) {
 		frm.trigger("show_decision");
 		frm.trigger("set_choice_state");
+		show_gps(frm);
 		if (frm.doc.docstatus === 0 && !frm.is_new()) {
 			frm.add_custom_button(__("Find Best Truck"), async () => {
 				await frm.set_value("truck_selection", "Automatic");
@@ -48,6 +49,9 @@ frappe.ui.form.on("Cargo Order", {
 				() => window.open(`/cargo-tracking?no=${encodeURIComponent(frm.doc.tracking_no)}`, "_blank"),
 				__("Tracking")
 			);
+			if (frm.doc.status !== "Delivered") {
+				frm.add_custom_button(__("Driver GPS Link"), () => share_driver_link(frm), __("Tracking"));
+			}
 			frm.add_custom_button(__("Copy Tracking Link"), () =>
 				frappe.utils.copy_to_clipboard(
 					`${window.location.origin}/cargo-tracking?no=${encodeURIComponent(frm.doc.tracking_no)}`
@@ -232,6 +236,80 @@ function choose_eway_bill_document(status) {
 					frappe.set_route("Form", "Delivery Note", status.delivery_note);
 				}
 			: null,
+	});
+	dialog.show();
+}
+
+async function show_gps(frm) {
+	const $gps = frm.fields_dict.gps_html.$wrapper;
+	clearInterval(frm.gps_timer);
+	if (frm.doc.docstatus !== 1 || !["In Transit", "On Hold"].includes(frm.doc.status)) {
+		$gps.html(`<p class="text-muted">${__("GPS positions are recorded from Start Trip until delivery.")}</p>`);
+		return;
+	}
+	const name = frm.doc.name;
+	let wait = 15000;
+	const update = async () => {
+		if (document.hidden || frm.doc.name !== name || !$gps.is(":visible")) return;
+		const { last, truck_ready } = (await frappe.call("kargozen.gps.get_order_gps", { order: name })).message;
+		if (frm.doc.name !== name) return;
+		wait = last ? 60000 : 15000;
+		if (!last) {
+			$gps.html(
+				`<p class="text-muted">${
+					truck_ready
+						? __("Waiting for the first signal from the truck's GPS.")
+						: __("No GPS yet. Send the driver a link from Tracking > Driver GPS Link, or set up GPS on the truck.")
+				}</p>`
+			);
+			return;
+		}
+		const at = [last.latitude, last.longitude].map((v) => flt(v).toFixed(5));
+		const map = `https://www.openstreetmap.org/?mlat=${at[0]}&mlon=${at[1]}#map=13/${at[0]}/${at[1]}`;
+		$gps.html(`<p><span class="indicator-pill ${last.active ? "green" : "orange"}">${
+			last.active ? __("GPS Active") : __("No Recent Signal")
+		}</span></p>
+			<p><b>${frappe.utils.escape_html(last.place || at.join(", "))}</b><br>
+			${__("Signal {0}", [frappe.datetime.comment_when(last.gps_time)])}, ${format_number(last.speed_kmh, null, 0)} km/h${
+				last.progress === null ? "" : `, ${__("{0}% of the way", [last.progress])}`
+			}</p>
+			<p><a href="${map}" target="_blank" rel="noopener noreferrer">${__("Open on Map")}</a></p>`);
+	};
+	// the section is hidden until its tab is opened, so look often but ask the server rarely
+	let asked = 0;
+	const tick = () => {
+		if ($gps.is(":visible") && Date.now() - asked > wait) {
+			asked = Date.now();
+			update();
+		}
+	};
+	frm.gps_timer = setInterval(tick, 1000);
+	tick();
+}
+
+async function share_driver_link(frm) {
+	const key = (await frappe.call("kargozen.gps.get_driver_link", { order: frm.doc.name })).message;
+	const link = `${window.location.origin}/cargo-driver?key=${key}`;
+	const text = __("Please open this link and share your location for the trip {0} to {1}: {2}", [
+		frm.doc.origin,
+		frm.doc.destination,
+		link,
+	]);
+	const insecure = window.location.protocol !== "https:";
+	const dialog = new frappe.ui.Dialog({
+		title: __("Driver GPS Link"),
+		fields: [
+			{
+				fieldtype: "HTML",
+				options: `<p>${__("The driver opens this link on a phone and allows location. It stops working when the order is delivered.")}</p>
+					${insecure ? `<p class="text-danger">${__("This site has no HTTPS, so phone browsers will refuse to share location on this link. Use Set Up GPS on the Cargo Truck instead, which works without HTTPS.")}</p>` : ""}
+					<p><code style="overflow-wrap:anywhere">${frappe.utils.escape_html(link)}</code></p>`,
+			},
+		],
+		primary_action_label: __("Copy Link"),
+		primary_action: () => frappe.utils.copy_to_clipboard(link),
+		secondary_action_label: __("Send by WhatsApp"),
+		secondary_action: () => window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener"),
 	});
 	dialog.show();
 }
