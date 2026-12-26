@@ -85,7 +85,7 @@ Default emission factors: UK Government GHG Conversion Factors 2026 for fuels an
 
 ## Tracking and billing
 
-Submit an order to book the truck, then use the **Tracking** menu: Start Trip, Update Location, Put on Hold, Mark Delivered. Customers follow it at `/cargo-tracking` with the tracking number; that page shows no prices or names. **Create > Sales Invoice** bills freight and services. The **Cargo Waybill** print format is included.
+Submit an order to book the truck, then use the **Tracking** menu: Start Trip, Update Location, Put on Hold, Mark Delivered. Customers follow it at `/cargo-tracking` with the tracking number; that page shows your company name but no prices, customer, driver or staff names. Order numbers such as CARGO-2026-00001 work there only for signed-in staff, because they are easy to guess. The page updates by itself every minute, and the position on the road is estimated from the schedule, not from GPS. **Create > Sales Invoice** bills freight and services. The **Cargo Waybill** print format is included.
 
 ## Limits
 

@@ -43,6 +43,11 @@ frappe.ui.form.on("Cargo Order", {
 					__("Create")
 				);
 			}
+			frm.add_custom_button(
+				__("View Tracking Page"),
+				() => window.open(`/cargo-tracking?no=${encodeURIComponent(frm.doc.tracking_no)}`, "_blank"),
+				__("Tracking")
+			);
 			frm.add_custom_button(__("Copy Tracking Link"), () =>
 				frappe.utils.copy_to_clipboard(
 					`${window.location.origin}/cargo-tracking?no=${encodeURIComponent(frm.doc.tracking_no)}`
