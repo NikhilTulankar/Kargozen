@@ -48,4 +48,9 @@ doc_events = {
 	},
 }
 
+ignore_links_on_delete = ["Cargo Location Log"]
+
+# days to keep; can be changed in Log Settings
+default_log_clearing_doctypes = {"Cargo Location Log": 90}
+
 export_python_type_annotations = True
