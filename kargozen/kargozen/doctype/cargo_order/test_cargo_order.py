@@ -10,7 +10,7 @@ from frappe.utils import add_to_date, now_datetime, today
 from kargozen.api import plan_load
 from kargozen.kargozen.doctype.cargo_order.cargo_order import make_sales_invoice
 from kargozen.setup.demo import SAC, load_demo_data
-from kargozen.www.cargo_tracking import get_public_status
+from kargozen.www.cargo_tracking import clean_number, get_public_status, resolve
 
 IGNORE_TEST_RECORD_DEPENDENCIES = [
 	"Sales Order", "Delivery Note", "Supplier", "Customer", "Company", "Item", "Driver", "Employee", "Vehicle", "UOM", "User",
@@ -239,6 +239,27 @@ class TestCargoOrder(IntegrationTestCase):
 		self.assertNotIn("98765", str(public))
 		self.assertNotIn(self.customer.customer_name, str(public))
 		self.assertIsNone(get_public_status("CM000000000000"))
+
+	def test_order_number_works_only_for_staff(self):
+		doc = self.order(submit=True)
+		self.assertEqual(clean_number(f" {doc.tracking_no.lower()}. "), doc.tracking_no)
+		self.assertEqual(resolve(doc.name), doc.tracking_no)
+		frappe.set_user("Guest")
+		self.assertEqual(resolve(doc.name), doc.name)
+		self.assertIsNone(get_public_status(doc.name))
+
+	def test_tracking_progress(self):
+		doc = self.order(submit=True)
+		self.assertEqual(get_public_status(doc.tracking_no)["progress"], 0)
+		doc.update_tracking("In Transit", "Lonavala")
+		moving = get_public_status(doc.tracking_no)
+		self.assertEqual((moving["last_seen"], moving["late"]), ("Lonavala", False))
+		self.assertTrue(0 < moving["progress"] < 100)
+		doc.db_set("eta", add_to_date(now_datetime(), hours=-1))
+		self.assertTrue(get_public_status(doc.tracking_no)["late"])
+		doc.reload()
+		doc.update_tracking("Delivered")
+		self.assertEqual(get_public_status(doc.tracking_no)["progress"], 100)
 
 	def test_cancel_frees_truck(self):
 		doc = self.order(submit=True)
