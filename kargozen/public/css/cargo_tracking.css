@@ -1,0 +1,80 @@
+/* Public tracking page: highway sign, kilometre stones, road. Overpass descends from Highway Gothic. */
+@font-face { font-family: "Overpass"; src: url("../fonts/overpass.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { color-scheme: light; --sign: #00573f; --yellow: #f5b70a; --asphalt: #353a3f; --ink: #1c2a33; --quiet: #4e606b; --page: #e6eff2; --verge: #7fa878; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 17px/1.5 "Overpass", "Segoe UI", Arial, sans-serif; }
+h1, h2, h3, p, ol, dl, dd { margin: 0; padding: 0; }
+main, .top { width: min(1040px, 100% - 40px); margin-inline: auto; }
+.top { display: flex; align-items: center; gap: 12px; padding: 20px 0; font-weight: 700; font-size: 19px; }
+.top span { padding-top: 3px; overflow-wrap: anywhere; min-width: 0; }
+
+.sign { background: var(--sign); border-radius: 18px; padding: 8px; color: #fff; }
+.sign-face { border: 3px solid #fff; border-radius: 12px; padding: clamp(24px, 5vw, 56px); }
+.sign h1 { font-size: clamp(38px, 7vw, 72px); font-weight: 800; line-height: 1.05; letter-spacing: -.01em; }
+.sign-face > p { margin-top: 12px; max-width: 46ch; font-size: 19px; }
+.sign form { margin-top: 28px; max-width: 640px; }
+.sign label { display: block; font-weight: 600; margin-bottom: 6px; }
+.field { display: flex; gap: 10px; }
+.field input { flex: 1; min-width: 0; height: 56px; padding: 4px 16px 0; border: 0; border-radius: 6px; background: #fff; color: var(--ink); font: 600 20px "Overpass", Arial, sans-serif; letter-spacing: .03em; text-transform: uppercase; }
+.field input::placeholder { color: #75848d; font-weight: 400; }
+.field button { height: 56px; padding: 4px 30px 0; border: 0; border-radius: 6px; background: var(--yellow); color: #1c1500; font: 800 19px "Overpass", Arial, sans-serif; cursor: pointer; }
+.field button:hover { background: #ffc933; }
+.sign-face > .problem { margin-top: 16px; max-width: 640px; padding: 12px 16px 10px; border-radius: 6px; background: #fff; color: #8f0c22; font-size: 17px; font-weight: 600; }
+:focus-visible { outline: 4px solid var(--yellow); outline-offset: 3px; }
+.sign-small .sign-face { padding: 16px 24px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; }
+.sign-small h1 { font-size: 26px; padding-top: 4px; }
+.sign-small form { margin: 0; flex: 1 1 380px; max-width: 480px; }
+.sign-small label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sign-small .field input, .sign-small .field button { height: 46px; font-size: 17px; }
+
+.state { margin-top: 44px; }
+.state h2 { font-size: clamp(34px, 6vw, 60px); font-weight: 800; line-height: 1.08; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.state p { margin-top: 10px; font-size: 20px; }
+
+.journey { margin-top: 32px; }
+.stones { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-inline: 4px; }
+.stone { width: min(168px, 44%); padding: 0 10px 12px; border-radius: 84px 84px 0 0; background: #fff; text-align: center; overflow: hidden; box-shadow: inset 0 0 0 2px #c3d0d5; }
+.stone-cap { display: block; height: 46px; margin: 0 -10px 12px; background: var(--yellow); }
+.stone b { display: block; font-size: clamp(19px, 3vw, 25px); font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+.stone small { font-size: 17px; }
+.road { height: 104px; border-top: 10px solid var(--verge); border-radius: 0 0 8px 8px; background: linear-gradient(90deg, #fff 60%, transparent 0) 0 70px / 64px 5px repeat-x, var(--asphalt); }
+.line { height: 78px; border-top: 10px solid var(--verge); border-bottom: 8px solid var(--asphalt); background: #cdd9dd; }
+.run { position: relative; height: 100%; margin: 0 132px 0 12px; }
+.line .run { margin-right: 96px; }
+.line .vehicle { top: auto; bottom: 0; }
+.vehicle { position: absolute; top: 2px; line-height: 0; }
+.is-held .vehicle { filter: grayscale(1); }
+.road-note { margin-top: 8px; color: var(--quiet); font-size: 15px; }
+
+.lower { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 32px 64px; margin: 48px 0 72px; }
+h3 { font-size: 24px; font-weight: 800; margin-bottom: 14px; }
+.log ol { list-style: none; }
+.log li { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 4px 20px; padding: 14px 0 12px; border-top: 2px solid #c3d0d5; }
+.log time { color: var(--quiet); }
+.log strong { font-size: 19px; overflow-wrap: anywhere; }
+.log li p { overflow-wrap: anywhere; }
+.facts dl div { padding: 8px 0; }
+.facts dt { color: var(--quiet); font-size: 15px; }
+.facts dd { font-weight: 700; font-size: 18px; overflow-wrap: anywhere; }
+#copy { margin-top: 14px; padding: 12px 20px 9px; border: 2px solid var(--sign); border-radius: 6px; background: transparent; color: var(--sign); font: 700 17px "Overpass", Arial, sans-serif; cursor: pointer; }
+#copy:hover { background: var(--sign); color: #fff; }
+.checked { margin-top: 14px; color: var(--quiet); font-size: 15px; }
+
+@media (prefers-reduced-motion: no-preference) {
+	.vehicle { animation: drive 1.1s cubic-bezier(.2, .7, .2, 1); }
+	@keyframes drive { from { left: 0; } }
+}
+@media (max-width: 720px) {
+	main, .top { width: calc(100% - 28px); }
+	.lower { grid-template-columns: minmax(0, 1fr); }
+	.log li { grid-template-columns: minmax(0, 1fr); }
+	.sign-small .sign-face { padding: 16px; }
+	.sign-small form { flex: 1 1 100%; min-width: 0; max-width: 100%; }
+	.field { flex-direction: column; }
+	.field input { flex: none; width: 100%; }
+	.sign-small .field { flex-direction: row; }
+	.sign-small .field input { flex: 1; width: auto; padding-inline: 10px; font-size: 16px; letter-spacing: 0; }
+	.sign-small .field button { padding-inline: 14px; }
+	.state { margin-top: 32px; }
+}
+@media print { .sign, #copy, .checked { display: none; } }
