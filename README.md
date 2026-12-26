@@ -85,11 +85,23 @@ Default emission factors: UK Government GHG Conversion Factors 2026 for fuels an
 
 ## Tracking and billing
 
-Submit an order to book the truck, then use the **Tracking** menu: Start Trip, Update Location, Put on Hold, Mark Delivered. Customers follow it at `/cargo-tracking` with the tracking number; that page shows your company name but no prices, customer, driver or staff names. Order numbers such as CARGO-2026-00001 work there only for signed-in staff, because they are easy to guess. The page updates by itself every minute, and the position on the road is estimated from the schedule, not from GPS. **Create > Sales Invoice** bills freight and services. The **Cargo Waybill** print format is included.
+Submit an order to book the truck, then use the **Tracking** menu: Start Trip, Update Location, Put on Hold, Mark Delivered. Customers follow it at `/cargo-tracking` with the tracking number; that page shows your company name but no prices, customer, driver or staff names. Order numbers such as CARGO-2026-00001 work there only for signed-in staff, because they are easy to guess. The page updates by itself every minute, and the position on the road comes from GPS when it is on, and is estimated from the schedule otherwise. **Create > Sales Invoice** bills freight and services. The **Cargo Waybill** print format is included.
+
+## Live GPS
+
+When GPS is on, the Cargo Order, the truck and the public tracking page update by themselves. Positions are saved only from Start Trip until delivery, and deleted after 90 days (change this in Log Settings).
+
+**On the truck (recommended).** Open the Cargo Truck and press **Set Up GPS**. Install the free Traccar Client app on the phone in the truck and scan the code. It reports in the background with the screen off, stores positions while there is no signal, and works without HTTPS. GPS devices that support the OsmAnd protocol can use the same address and device ID.
+
+**Driver link.** On a booked Cargo Order: Tracking > Driver GPS Link. The driver opens the link and allows location. Good for hired vehicles, but the page must stay open with the screen on, and **phone browsers allow it only on an HTTPS site**.
+
+Customers see the nearest town. To let them open the exact position on a map, turn on the option in Kargozen Settings. Tell drivers that their trip is tracked.
+
+Towns are found offline from a GeoNames list (geonames.org, CC BY) covering India, Nepal, Bangladesh, Bhutan and Sri Lanka. No position is sent to a map service.
 
 ## Limits
 
-- Distance is entered by you or taken from a Cargo Route. There is no map service or GPS connection.
+- Distance is entered by you or taken from a Cargo Route. There is no map service. GPS does not change the expected delivery time.
 - One order uses one truck (with repeat trips if needed). Orders are not combined into shared loads.
 - Axle load limits and legal weight limits are not checked.
 - Rail, sea and air figures exclude the road leg to and from the terminal.
