@@ -93,7 +93,12 @@ When GPS is on, the Cargo Order, the truck and the public tracking page update b
 
 **On the truck (recommended).** Open the Cargo Truck and press **Set Up GPS**. Install the free Traccar Client app on the phone in the truck and scan the code. It reports in the background with the screen off, stores positions while there is no signal, and works without HTTPS. GPS devices that support the OsmAnd protocol can use the same address and device ID.
 
-**Driver link.** On a booked Cargo Order: Tracking > Driver GPS Link. The driver opens the link and allows location. Good for hired vehicles, but the page must stay open with the screen on, and **phone browsers allow it only on an HTTPS site**.
+**Driver link.** On a booked Cargo Order: Tracking > Driver GPS Link. Good for hired vehicles, because it belongs to one trip.
+
+- On an **http** site, the link guides the driver to the same free app: install, set up with one tap, start. Browsers never give a position to an http page, whatever the site does.
+- On an **https** site, the driver can also share straight from the browser. That page must stay open with the screen on.
+
+The link shows the driver whether positions arrive. Nothing is saved until the office presses Tracking > Start Trip.
 
 Customers see the nearest town. To let them open the exact position on a map, turn on the option in Kargozen Settings. Tell drivers that their trip is tracked.
 
