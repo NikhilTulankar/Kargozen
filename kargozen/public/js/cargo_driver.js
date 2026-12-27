@@ -1,4 +1,5 @@
-// Driver page: sends the phone's position while the page is open.
+// Driver page. Browsers give a position only to https pages, so on http the page hands over to the
+// Traccar Client app, which has no such limit. On https the driver can choose either.
 (function () {
 	const SEND_EVERY_MS = 30000;
 	const MAX_WAITING = 500;
@@ -16,7 +17,7 @@
 	function show(state, time) {
 		title.textContent = text[state];
 		note.textContent = text[`${state}Text`].replace("{time}", time || "");
-		button.hidden = ["insecure", "ended"].includes(state);
+		button.hidden = state === "ended";
 		button.textContent = !sharing ? text.start : text.stop;
 		button.className = !sharing ? "" : "stop";
 	}
@@ -149,11 +150,63 @@
 	window.addEventListener("online", locate);
 	setInterval(locate, SEND_EVERY_MS);
 
-	if (!window.isSecureContext || !navigator.geolocation) {
-		show("insecure");
+	const app = document.getElementById("app");
+	const browser_gps = window.isSecureContext && navigator.geolocation;
+	set_up_app_steps(app);
+	if (!browser_gps) {
+		box.hidden = true;
+		app.open = true;
+		app.classList.add("only");
 	} else {
 		show("off");
 		// carry on by itself after a reload when the driver had already agreed
 		if (stored()) start();
+	}
+
+	function set_up_app_steps(app) {
+		const url = `${window.location.origin}/api/method/kargozen.gps.push`;
+		const settings = new URLSearchParams({
+			url,
+			id: app.dataset.key,
+			interval: 60,
+			distance: 200,
+			angle: 0,
+			heartbeat: 300,
+			accuracy: "high",
+			buffer: true,
+		});
+		document.getElementById("app-setup").href = `org.traccar.client://config?${settings}`;
+		document.getElementById("app-url").textContent = url;
+		const phone = /android/i.test(navigator.userAgent)
+			? "android"
+			: /iphone|ipad/i.test(navigator.userAgent)
+				? "ios"
+				: null;
+		app.querySelectorAll("[data-store]").forEach((link) => {
+			link.hidden = Boolean(phone) && link.dataset.store !== phone;
+		});
+
+		const state = app.querySelector(".app-state");
+		const check = async () => {
+			if (!app.open || document.hidden) return;
+			let result;
+			try {
+				const query = new URLSearchParams({ key: app.dataset.key });
+				const response = await fetch(`/api/method/kargozen.gps.driver_status?${query}`, {
+					credentials: "omit",
+					cache: "no-store",
+				});
+				if (!response.ok) return;
+				result = (await response.json()).message;
+			} catch (error) {
+				result = { status: "offline" };
+			}
+			const message = (app.dataset[result.status] || "").replace("{time}", result.time || "");
+			if (state.textContent !== message) state.textContent = message;
+			state.classList.toggle("good", result.status === "ok");
+		};
+		app.addEventListener("toggle", check);
+		document.addEventListener("visibilitychange", check);
+		setInterval(check, 10000);
 	}
 })();
