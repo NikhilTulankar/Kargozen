@@ -144,6 +144,19 @@ class TestGPS(IntegrationTestCase):
 		self.assertEqual(self.send(LONAVALA, sender=key), "trip_ended")
 		self.assertRaises(frappe.ValidationError, gps.get_driver_link, self.doc.name)
 
+	def test_driver_status(self):
+		key = gps.get_driver_link(self.doc.name)
+		self.assertEqual(gps.driver_status(key), {"status": "waiting_for_trip"})
+		self.doc.reload()
+		self.start()
+		self.assertEqual(gps.driver_status(key), {"status": "no_signal"})
+		self.send(LONAVALA, 40, sender=key)
+		self.assertEqual(gps.driver_status(key)["status"], "signal_lost")
+		self.send(LONAVALA, sender=key)
+		status = gps.driver_status(key)
+		self.assertEqual((status["status"], set(status)), ("ok", {"status", "time"}))
+		self.assertEqual(gps.driver_status("nothing"), {"status": "unknown_device"})
+
 	def test_new_device_id_retires_the_old(self):
 		self.start()
 		new = gps.set_up_truck("DEMO-04", renew=1)["device_id"]
