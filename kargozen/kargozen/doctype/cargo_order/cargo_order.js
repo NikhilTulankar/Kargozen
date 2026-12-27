@@ -244,7 +244,11 @@ async function show_gps(frm) {
 	const $gps = frm.fields_dict.gps_html.$wrapper;
 	clearInterval(frm.gps_timer);
 	if (frm.doc.docstatus !== 1 || !["In Transit", "On Hold"].includes(frm.doc.status)) {
-		$gps.html(`<p class="text-muted">${__("GPS positions are recorded from Start Trip until delivery.")}</p>`);
+		const hint =
+			frm.doc.docstatus === 1 && frm.doc.status === "Booked"
+				? __("GPS starts to count when you press Tracking > Start Trip.")
+				: __("GPS positions are recorded from Start Trip until delivery.");
+		$gps.html(`<p class="text-muted">${hint}</p>`);
 		return;
 	}
 	const name = frm.doc.name;
@@ -301,8 +305,9 @@ async function share_driver_link(frm) {
 		fields: [
 			{
 				fieldtype: "HTML",
-				options: `<p>${__("The driver opens this link on a phone and allows location. It stops working when the order is delivered.")}</p>
-					${insecure ? `<p class="text-danger">${__("This site has no HTTPS, so phone browsers will refuse to share location on this link. Use Set Up GPS on the Cargo Truck instead, which works without HTTPS.")}</p>` : ""}
+				options: `<p>${__("The driver opens this link on a phone and follows the steps. It stops working when the order is delivered.")}</p>
+					<p>${insecure ? __("This site uses http, so the link helps the driver use the free Traccar Client app, which works on http.") : __("The driver can use the browser, or the free Traccar Client app that also works with the screen off.")}</p>
+					${frm.doc.started_at ? "" : `<p><b>${__("Positions are saved after you press Tracking > Start Trip.")}</b></p>`}
 					<p><code style="overflow-wrap:anywhere">${frappe.utils.escape_html(link)}</code></p>`,
 			},
 		],

@@ -53,6 +53,27 @@ def push(**kwargs):
 	return {"status": status}
 
 
+@frappe.whitelist(allow_guest=True, methods=["GET"])
+@rate_limit(limit=600, seconds=60)
+def driver_status(key: str):
+	"""Lets the driver page confirm that positions from the phone app arrive. Holds no position."""
+	order, source = find_order(key)
+	if not order:
+		return {"status": source}
+	last = get_last(order.name)
+	if not last or last.source != "Driver Link":
+		return {"status": "no_signal"}
+	timeout = add_to_date(now_datetime(), minutes=-get_timeout())
+	return {
+		"status": "ok" if get_datetime(last.gps_time) > timeout else "signal_lost",
+		"time": frappe.utils.format_datetime(last.gps_time, "h:mm a"),
+	}
+
+
+def get_timeout():
+	return cint(frappe.db.get_single_value("Kargozen Settings", "gps_timeout")) or 15
+
+
 def parse(data):
 	"""Returns (sender id, point). Understands query, form and JSON messages."""
 	data = frappe._dict(data)
@@ -203,8 +224,7 @@ def get_status(order, origin, destination, road_km):
 	last = get_last(order)
 	if not last:
 		return None
-	timeout = cint(frappe.db.get_single_value("Kargozen Settings", "gps_timeout")) or 15
-	last.active = get_datetime(last.gps_time) > add_to_date(now_datetime(), minutes=-timeout)
+	last.active = get_datetime(last.gps_time) > add_to_date(now_datetime(), minutes=-get_timeout())
 	last.progress = None
 	if ends := places.find_pair(origin, destination, flt(road_km)):
 		done = places.distance_km(*ends[0], last.latitude, last.longitude)

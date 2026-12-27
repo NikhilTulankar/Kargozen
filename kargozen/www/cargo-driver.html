@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#00573f">
 <title>{{ _("Share trip location") }}</title>
 <link rel="icon" href="/assets/kargozen/images/kargozen-logo.svg">
-<link rel="stylesheet" href="/assets/kargozen/css/cargo_tracking.css?v=4">
+<link rel="stylesheet" href="/assets/kargozen/css/cargo_tracking.css?v=5">
 </head>
 <body>
 <header class="top driver">
@@ -28,14 +28,39 @@
 		data-wait="{{ _('Ready, waiting for the trip to start') }}" data-wait-text="{{ _('The office has not started this trip yet. Sharing begins by itself when it does.') }}"
 		data-offline="{{ _('No internet') }}" data-offline-text="{{ _('Positions are kept on this phone and sent when the connection returns.') }}"
 		data-denied="{{ _('Location is blocked') }}" data-denied-text="{{ _('Allow location for this site in the browser settings, then open the link again.') }}"
-		data-insecure="{{ _('This link cannot use GPS') }}" data-insecure-text="{{ _('The site needs a secure address (https). Please tell the office.') }}"
 		data-ended="{{ _('Trip finished') }}" data-ended-text="{{ _('Your location is no longer shared. You can close this page.') }}"
 		data-start="{{ _('Share my location') }}" data-stop="{{ _('Stop sharing') }}">
 		<div aria-live="polite"><h2></h2><p></p></div>
 		<button type="button"></button>
 	</section>
-	<p class="small">{{ _("Your location is sent to {0} and shown to the customer as the nearest town, or on a map if the office allows it. It stops when you press Stop, close this page, or the trip is delivered.").format(order.company) | e }}</p>
-	<script src="/assets/kargozen/js/cargo_driver.js?v=2" defer></script>
+	<details class="app" id="app" data-key="{{ key | e }}"
+		data-no_signal="{{ _('Waiting for the first position. This can take a few minutes.') }}"
+		data-waiting_for_trip="{{ _('The office has not started this trip yet. Positions count from the start of the trip.') }}"
+		data-ok="{{ _('It works. Last position received at {time}.') }}"
+		data-signal_lost="{{ _('No position since {time}. Check that the app is on and the phone has internet.') }}"
+		data-trip_ended="{{ _('Trip finished. You can turn off tracking in the app.') }}"
+		data-unknown_device="{{ _('This link no longer works. Ask the office for a new one.') }}"
+		data-offline="{{ _('No internet') }}">
+		<summary>{{ _("Use the GPS app instead (works with the screen off)") }}</summary>
+		<h2>{{ _("Share your location with the GPS app") }}</h2>
+		<ol>
+			<li><p>{{ _("Install the free app Traccar Client.") }}</p>
+				<p class="stores"><a data-store="android" href="https://play.google.com/store/apps/details?id=org.traccar.client" target="_blank" rel="noopener noreferrer">{{ _("Android: Google Play") }}</a>
+				<a data-store="ios" href="https://apps.apple.com/app/traccar-client/id843156974" target="_blank" rel="noopener noreferrer">{{ _("iPhone: App Store") }}</a></p></li>
+			<li><p>{{ _("Come back here, press this button and answer OK in the app.") }}</p>
+				<a class="go" id="app-setup" href="#">{{ _("Set up the app") }}</a></li>
+			<li><p>{{ _("Start sharing. Allow location all the time when the phone asks.") }}</p>
+				<a class="go" href="org.traccar.client://action/start">{{ _("Start sharing") }}</a></li>
+		</ol>
+		<p class="app-state" role="status"></p>
+		<p><a href="org.traccar.client://action/stop">{{ _("Stop sharing in the app") }}</a></p>
+		<details class="manual"><summary>{{ _("A button does nothing?") }}</summary>
+			<p>{{ _("Update the app, or type these into its settings and turn tracking on:") }}</p>
+			<p>{{ _("Server URL") }}<br><code id="app-url"></code></p>
+			<p>{{ _("Device identifier") }}<br><code>{{ key | e }}</code></p></details>
+	</details>
+	<p class="small">{{ _("Your location is sent to {0} and shown to the customer as the nearest town, or on a map if the office allows it. It is saved only during this trip. You can stop at any time.").format(order.company) | e }}</p>
+	<script src="/assets/kargozen/js/cargo_driver.js?v=3" defer></script>
 {% else %}
 	<section class="share"><h2>{{ _("This link does not work") }}</h2><p>{{ _("The trip is finished, or the link is incomplete. Ask the office for a new one.") }}</p></section>
 {% endif %}
